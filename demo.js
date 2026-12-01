@@ -193,6 +193,7 @@ const actions = {
   admin_delete_image: (b) => { for (const p of products) p.images = p.images.filter((x) => x.id !== b.id); return { ok: true }; },
   admin_settings: () => ({ settings: clone(settings), staff: clone(staff), categories: clone(cats).sort((a, b) => a.sort - b.sort), size_charts: clone(charts) }),
   admin_save_settings: (b) => { settings[b.key] = { ...b.value }; return { ok: true }; },
+  admin_original_url: () => ({ path: null, url: null }),
   admin_save_staff: (b) => { const s = staff.find((x) => x.tg_id === b.tg_id); if (s) Object.assign(s, b); else staff.push({ ...b }); return { ok: true }; },
   admin_save_category: (b) => { const c = b.category; const ex = cats.find((x) => x.id === c.id); if (ex) Object.assign(ex, c); else cats.push({ ...c, id: uid() }); return { ok: true }; },
   admin_save_size_chart: (b) => { const c = b.chart; const ex = charts.find((x) => x.id === c.id); if (ex) Object.assign(ex, c); else charts.push({ ...c, id: uid() }); return { ok: true }; },

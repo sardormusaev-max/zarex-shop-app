@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=6"></script>
 <style>
 :root{
   --bg:#F1F1F2; --card:#FFFFFF; --ink:#0B0D12; --ink2:#474B53; --muted:#5E626B; --line:#E2E2E5;
@@ -95,6 +95,15 @@ html,body{overflow-x:hidden}
 .pname{font-size:13px;font-weight:600;margin:10px 4px 0;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pprice{font-size:15px;font-weight:800;margin:4px 4px 0;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .pprice .strike{font-size:12px}
+.disc{background:#C8102E;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;line-height:1.3}
+.lowst{font-size:11px;font-weight:700;color:var(--warn);margin:4px 4px 0}
+.favbtn{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.favbtn svg,.favtop svg{width:18px;height:18px}
+.favbtn.on,.favtop.on{color:#C8102E}
+.favbtn.on svg,.favtop.on svg{fill:#C8102E}
+.favtop{position:absolute;right:12px;top:12px;z-index:3}
+.sortsel{height:36px;border-radius:18px;border:none;background:var(--card);font-size:13px;font-weight:600;padding:0 30px 0 14px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230B0D12' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;color:var(--ink);max-width:60%}
+.chip svg{width:14px;height:14px;vertical-align:-2px}
 
 /* нижняя панель */
 .bottom{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + var(--safe-b));background:linear-gradient(to top,var(--bg) 70%,rgba(241,241,242,0));z-index:20}
@@ -115,7 +124,7 @@ html,body{overflow-x:hidden}
 .slide img{width:100%;height:100%;object-fit:cover}
 .slide .ph svg{width:90px;height:90px}
 .gal .back{position:absolute;top:14px;left:14px;z-index:3}
-.gal .label{position:absolute;top:22px;right:14px;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.92);font-size:12px;font-weight:800;display:flex;align-items:center;z-index:3}
+.gal .label{position:absolute;top:22px;right:68px;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.92);font-size:12px;font-weight:800;display:flex;align-items:center;z-index:3}
 .thumbs{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;z-index:3}
 .thumbs::-webkit-scrollbar{display:none}
 .thumb{width:46px;height:56px;border-radius:12px;border:2px solid #fff;overflow:hidden;flex:none;background:var(--soft)}
@@ -244,6 +253,6 @@ table.sc input{width:100%;min-width:52px;border:none;background:var(--bg);border
 <div id="bottom"></div>
 <div id="layer"></div>
 <input type="file" id="file" accept="image/*" class="hidden">
-<script src="app.js?v=4"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

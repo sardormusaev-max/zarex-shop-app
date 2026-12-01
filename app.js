@@ -30,7 +30,7 @@ const T = {
     cart_empty: 'Корзина пуста', to_catalog: 'В каталог', checkout: 'Оформить заказ',
     goods: 'Товары', delivery: 'Доставка', next_step: 'на следующем шаге', total: 'Итого', to_pay: 'К оплате',
     deliv_hint: 'По Бухаре доставит курьер. В другие области отправим через BTS, доставку оплатите при получении.',
-    unavailable: 'Нет в наличии — удалите из корзины', only_left: (n) => `Осталось ${n} шт.`,
+    unavailable: 'Нет в наличии — удалите из корзины', only_left: (n) => `Осталось ${n} шт.`, fav: 'Избранное', fav_empty: 'В избранном пока пусто. Нажмите ♡ на товаре, чтобы сохранить его.', fav_add: 'Добавлено в избранное', fav_del: 'Убрано из избранного', sort_default: 'Сначала популярные', sort_new: 'Сначала новинки', sort_cheap: 'Сначала дешевле', sort_exp: 'Сначала дороже',
     contacts: 'Контакты', name: 'Имя', phone: 'Телефон',
     bukhara: 'Бухара', bukhara_d: 'курьер до двери', region: 'Другой регион', region_d: 'BTS, оплата при получении',
     address_bukhara: 'Адрес в Бухаре', city: 'Город / район', bts_point: 'Пункт BTS или адрес', comment: 'Комментарий (необязательно)',
@@ -65,7 +65,7 @@ const T = {
     cart_empty: 'Savat bo‘sh', to_catalog: 'Katalogga', checkout: 'Buyurtma berish',
     goods: 'Mahsulotlar', delivery: 'Yetkazib berish', next_step: 'keyingi bosqichda', total: 'Jami', to_pay: 'To‘lovga',
     deliv_hint: 'Buxoro bo‘ylab kuryer yetkazadi. Boshqa viloyatlarga BTS orqali yuboramiz, yetkazish haqini olishda to‘laysiz.',
-    unavailable: 'Sotuvda yo‘q — savatdan o‘chiring', only_left: (n) => `${n} dona qoldi`,
+    unavailable: 'Sotuvda yo‘q — savatdan o‘chiring', only_left: (n) => `${n} dona qoldi`, fav: 'Saralangan', fav_empty: 'Saralanganlar hozircha bo‘sh. Saqlash uchun mahsulotdagi ♡ ni bosing.', fav_add: 'Saralanganlarga qo‘shildi', fav_del: 'Saralanganlardan olindi', sort_default: 'Avval ommabop', sort_new: 'Avval yangilari', sort_cheap: 'Avval arzonlari', sort_exp: 'Avval qimmatlari',
     contacts: 'Aloqa', name: 'Ism', phone: 'Telefon',
     bukhara: 'Buxoro', bukhara_d: 'eshikkacha kuryer', region: 'Boshqa viloyat', region_d: 'BTS, olishda to‘lov',
     address_bukhara: 'Buxorodagi manzil', city: 'Shahar / tuman', bts_point: 'BTS punkti yoki manzil', comment: 'Izoh (ixtiyoriy)',
@@ -92,7 +92,7 @@ const ERR = {
     ITEM_UNAVAILABLE: 'Один из товаров больше недоступен. Проверьте корзину.',
     UNAUTHORIZED: 'Сессия устарела. Закройте и снова откройте магазин через бота.',
     NAME_REQUIRED: 'Укажите имя', PHONE_REQUIRED: 'Укажите телефон полностью', ADDRESS_REQUIRED: 'Укажите адрес',
-    CITY_REQUIRED: 'Укажите город или район', SELF_LOCK: 'Нельзя снять права владельца с самого себя', USER_NOT_FOUND: 'Бот не знает этого человека: пусть сначала откроет @zarex_wear_bot и нажмёт «Старт»', CART_EMPTY: 'Корзина пуста', FILE_TOO_BIG: 'Файл слишком большой',
+    CITY_REQUIRED: 'Укажите город или район', BAD_IMAGE: 'Не удалось открыть фото — попробуйте выбрать его ещё раз', SELF_LOCK: 'Нельзя снять права владельца с самого себя', USER_NOT_FOUND: 'Бот не знает этого человека: пусть сначала откроет @zarex_wear_bot и нажмёт «Старт»', CART_EMPTY: 'Корзина пуста', FILE_TOO_BIG: 'Файл слишком большой',
     FORBIDDEN: 'Нет доступа', OWNER_ONLY: 'Только для владельца', BAD_TRANSITION: 'Статус уже изменён — обновите заказ',
     DUPLICATE_VARIANT: 'Размер с таким цветом указан дважды', NETWORK: 'Нет связи. Проверьте интернет.',
     RECEIPT_NOT_ALLOWED: 'К этому заказу чек уже не прикрепить', BAD_QTY: 'Неверное количество',
@@ -168,6 +168,7 @@ const ICONS = {
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
   down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   pin: '<circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.5 7-11a7 7 0 10-14 0c0 4.5 7 11 7 11z"/>',
+  heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
 };
@@ -179,6 +180,8 @@ const S = {
   data: null,           // ответ bootstrap
   section: store.get('section') || 'women',
   category: null, tag: null, kidsAge: store.get('kidsAge'),
+  sort: store.get('sort') || 'default', favOnly: false,
+  fav: store.get('fav') || [],              // id товаров в избранном (ещё и в облаке Telegram)
   cart: store.get('cart') || [],            // [{variant_id, product_id, qty}]
   form: Object.assign({ name: '', phone: '+998 ', delivery_type: 'bukhara', city: '', address: '', comment: '' }, store.get('form') || {}),
   receipt: null,        // {b64, url} — чек, выбранный при оформлении
@@ -241,6 +244,15 @@ const KIDS_AGES = ['5–6 лет', '7–8 лет', '9–10 лет'];
 const AGE_H = { '5–6 лет': '110–116 см', '7–8 лет': '122–128 см', '9–10 лет': '134–140 см' };
 const ageLabel = (a) => (LANG === 'uz' ? a.replace('лет', 'yosh') : a);
 const sizeLabel = (s) => (/лет$/.test(s) ? ageLabel(s) : s);
+// ---------- избранное: хранится на телефоне и в облаке Telegram (видно на всех устройствах покупателя)
+const CS = TG && TG.CloudStorage && TG.isVersionAtLeast && TG.isVersionAtLeast('6.9') ? TG.CloudStorage : null;
+function saveFav() { store.set('fav', S.fav); if (CS) try { CS.setItem('fav', JSON.stringify(S.fav.slice(-100))); } catch {} }
+function loadCloudFav() {
+  if (!CS) return;
+  try { CS.getItem('fav', (err, v) => { if (err || !v) return; try { const a = JSON.parse(v); if (Array.isArray(a)) { S.fav = [...new Set([...a, ...S.fav])]; store.set('fav', S.fav); render(); } } catch {} }); } catch {}
+}
+const isFav = (id) => S.fav.includes(id);
+const discount = (p) => (p.old_price && p.old_price > p.price ? Math.round((1 - p.price / p.old_price) * 100) : 0);
 function cartCount() { return S.cart.reduce((s, c) => s + c.qty, 0); }
 function cartLines() {
   return S.cart.map((c) => {
@@ -333,8 +345,15 @@ function viewCatalog() {
   if (S.category) list = list.filter((p) => p.category_id === S.category);
   if (S.tag) list = list.filter((p) => (p.tags || []).includes(S.tag));
   if (sec === 'kids' && S.kidsAge) list = list.filter((p) => (p.variants || []).some((v) => norm(v.size) === norm(S.kidsAge) && v.stock > 0));
-  // в наличии — выше
-  list = list.slice().sort((a, b) => (stockOf(b) > 0) - (stockOf(a) > 0));
+  if (S.favOnly) list = list.filter((p) => isFav(p.id));
+  // сортировка; товары в наличии всегда выше
+  const ord = { new: (a, b) => String(b.created_at).localeCompare(String(a.created_at)), cheap: (a, b) => a.price - b.price, exp: (a, b) => b.price - a.price }[S.sort];
+  list = list.slice();
+  if (ord) list.sort(ord);
+  list.sort((a, b) => (stockOf(b) > 0) - (stockOf(a) > 0));
+  const favN = all.filter((p) => isFav(p.id)).length;
+  const tools = `<div class="row between mt12" style="gap:8px"><button class="chip${S.favOnly ? ' on' : ''}" data-a="favonly">${icon('heart', 2)} ${t('fav')}${favN ? ` · ${favN}` : ''}</button>
+    <select class="sortsel" data-sort aria-label="sort">${['default', 'new', 'cheap', 'exp'].map((k) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${t('sort_' + k)}</option>`).join('')}</select></div>`;
 
   const tags = ['gym', 'run', 'daily'].filter((tg) => all.some((p) => (p.tags || []).includes(tg)));
 
@@ -356,25 +375,29 @@ function viewCatalog() {
 
   const chips = tags.length ? `<div class="chips mt12"><button class="chip${!S.tag ? ' on' : ''}" data-a="tag" data-v="">${t('all')}</button>${tags.map((x) => `<button class="chip${S.tag === x ? ' on' : ''}" data-a="tag" data-v="${x}">${t('tag_' + x)}</button>`).join('')}</div>` : '';
 
-  const grid = list.length ? `<div class="grid2 mt12">${list.map(productCard).join('')}</div>` : `<div class="empty">${icon('box', 1.4)}${t('empty_cat')}</div>`;
+  const grid = list.length ? `<div class="grid2 mt12">${list.map(productCard).join('')}</div>` : `<div class="empty">${icon(S.favOnly ? 'heart' : 'box', 1.4)}${S.favOnly ? t('fav_empty') : t('empty_cat')}</div>`;
 
   if (S.cart.length) setBottom(`<a class="btn between" href="#/cart"><span>${t('cart')} · ${cartCount()}</span><span>${money(cartTotal())}</span></a>`);
 
   return `${header()}
     <div class="seg mt12" style="grid-template-columns:repeat(3,1fr)">${['women', 'men', 'kids'].map((s) => `<button class="${sec === s ? 'on' : ''}" data-a="section" data-v="${s}">${t(s)}</button>`).join('')}</div>
-    ${kids}${bento}${chips}${grid}`;
+    ${kids}${bento}${chips}${all.length ? tools : ''}${grid}`;
 }
 
 function productCard(p) {
   const c = coverOf(p);
   const n = gallery(p).all.length;
-  const sold = stockOf(p) <= 0;
+  const st = stockOf(p);
+  const sold = st <= 0;
+  const d = discount(p);
   return `<a class="pcard" href="#/p/${p.id}">
     <div class="pimg">${c ? `<img src="${esc(c.thumb || c.url)}" alt="" loading="lazy">` : ph(catIcon(p.category_id))}
       ${n > 1 ? `<span class="tag">${n} ${t('photos')}</span>` : ''}${p.is_new ? `<span class="tag new">${t('new_badge')}</span>` : ''}
-      ${sold ? `<div class="soldout">${t('sold_out')}</div>` : ''}</div>
+      ${sold ? `<div class="soldout">${t('sold_out')}</div>` : ''}
+      <button class="favbtn${isFav(p.id) ? ' on' : ''}" data-a="fav" data-id="${p.id}" aria-label="${t('fav')}">${icon('heart', 2)}</button></div>
     <div class="pname">${esc(p.name)}</div>
-    <div class="pprice">${money(p.price)}${p.old_price ? `<span class="strike">${money(p.old_price)}</span>` : ''}</div>
+    <div class="pprice">${money(p.price)}${d ? `<span class="strike">${money(p.old_price)}</span><span class="disc">−${d}%</span>` : ''}</div>
+    ${!sold && st <= 3 ? `<div class="lowst">${t('only_left', st)}</div>` : ''}
   </a>`;
 }
 
@@ -416,6 +439,7 @@ function viewProduct(id) {
     <div class="gal">
       <div class="slides" id="slides">${slides}</div>
       <button class="iconbtn back" data-a="back" aria-label="Назад">${icon('back', 2)}</button>
+      <button class="iconbtn favtop${isFav(p.id) ? ' on' : ''}" data-a="fav" data-id="${p.id}" aria-label="${t('fav')}">${icon('heart', 2)}</button>
       ${curKind ? `<div class="label" id="slabel">${esc(t(curKind))}</div>` : ''}
       ${thumbs}
     </div>
@@ -423,7 +447,7 @@ function viewProduct(id) {
     <div class="mt16">
       ${cat ? `<div class="tiny b muted" style="letter-spacing:1.5px;text-transform:uppercase">${esc(catName(cat))} · ${t(p.section)}</div>` : ''}
       <div class="h1 mt8" style="font-size:21px;line-height:1.2">${esc(p.name)}</div>
-      <div class="row mt8" style="align-items:baseline"><div class="xb" style="font-size:21px">${money(p.price)}</div>${p.old_price ? `<div class="strike">${money(p.old_price)}</div>` : ''}</div>
+      <div class="row mt8" style="align-items:baseline"><div class="xb" style="font-size:21px">${money(p.price)}</div>${discount(p) ? `<div class="strike">${money(p.old_price)}</div><span class="disc">−${discount(p)}%</span>` : ''}</div>
     </div>
     ${colors.length > 1 ? `<div class="mt16"><div class="small b">${t('color')}</div><div class="colors mt8">${colors.map((c) => `<button class="chip${c === S.prod.color ? ' on' : ''}" data-a="color" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>` : (colors.length === 1 ? `<div class="small muted mt8">${t('color')}: ${esc(colors[0])}</div>` : '')}
     <div class="mt16"><div class="row between"><div class="small b">${isKids ? t('age') : t('size')}</div>${chart ? `<button class="small b" style="text-decoration:underline" data-a="chart">${t('size_chart')}</button>` : ''}</div>
@@ -708,6 +732,16 @@ function adminProductEdit(id) {
     <div class="row between"><div class="b">Показывать в магазине</div><button class="switch${P.active ? ' on' : ''}" data-a="ptoggle" data-k="active"></button></div>
     <div class="row between mt12"><div class="b">Бейдж «Новинка»</div><button class="switch${P.is_new ? ' on' : ''}" data-a="ptoggle" data-k="is_new"></button></div>
   </div>
+  <div class="card mt12"><div class="row between"><div class="b">Фото${S.admin.uploading ? ` · загружаем ${S.admin.uploading.done} из ${S.admin.uploading.total}…` : ''}</div><div class="row" style="gap:6px"><button class="btn sm light" style="width:auto;background:var(--bg)" data-a="addimg" data-mode="files" ${S.admin.uploading ? 'disabled' : ''}>Файлы</button><button class="btn sm" style="width:auto" data-a="addimg" ${S.admin.uploading ? 'disabled' : ''}>${icon('upload')} Галерея</button></div></div>
+    <div class="tiny muted mt8" style="line-height:1.4">Порядок: спереди → сзади → на модели. Выберите сразу все фото товара (до 20). Первые три станут «Спереди», «Сзади», «На модели» — порядок меняется стрелками. Детали (шов, ткань, логотип) — тип «Деталь», с подписью и точкой. Оригиналы сохраняются в полном качестве, в магазине показываются облегчённые копии.</div>
+    <div class="imgs mt12">${imgs.length ? imgs.map((im, i) => `<div class="imgcard">
+      <div class="im"><img src="${esc(im.thumb || im.url)}" alt="">${im.pin_x !== null && im.pin_x !== undefined && im.kind === 'detail' ? `<span class="tag" style="font-size:10px">📍</span>` : ''}</div>
+      <div><select class="inp" data-f="img.${im.id}.kind">${Object.entries(KIND_RU).map(([k, l]) => `<option value="${k}" ${im.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        ${im.kind === 'detail' ? `<input class="inp mt8" style="margin-top:6px" placeholder="Подпись: Двойной шов" data-f="img.${im.id}.title" value="${esc(im.title)}" maxlength="60">
+          <textarea class="inp" style="margin-top:6px" placeholder="Пояснение для покупателя" data-f="img.${im.id}.description" maxlength="400">${esc(im.description)}</textarea>` : ''}
+        <div class="minibtns">${i > 0 ? `<button data-a="imup" data-id="${im.id}">↑</button>` : ''}${i < imgs.length - 1 ? `<button data-a="imdown" data-id="${im.id}">↓</button>` : ''}
+          ${im.kind === 'detail' ? `<button data-a="impin" data-id="${im.id}">📍 Точка</button>` : ''}<button data-a="imdel" data-id="${im.id}" style="color:var(--bad)">Удалить</button></div></div></div>`).join('') : '<div class="small muted">Фото пока нет</div>'}</div>
+  </div>
   <div class="card mt12">
     <div class="seg" style="grid-template-columns:repeat(3,1fr)">${['women', 'men', 'kids'].map((s) => `<button class="${P.section === s ? 'on' : ''}" data-a="psec" data-v="${s}">${SEC_RU[s]}</button>`).join('')}</div>
     <label class="field"><span>Название</span><input class="inp" data-f="edit.product.name" value="${esc(P.name)}" maxlength="120" placeholder="Двойка oversize, чёрная"></label>
@@ -732,16 +766,7 @@ ${isKids ? `<div class="tiny muted mt8" style="line-height:1.4">Возраст (
     <label class="field"><span>Размерная сетка</span><select class="inp" data-f="edit.product.size_chart_id"><option value="">как у категории</option>${charts.map((c) => `<option value="${c.id}" ${P.size_chart_id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
   
   </div>
-  <div class="card mt12"><div class="row between"><div class="b">Фото</div><button class="btn sm" style="width:auto" data-a="addimg">${icon('upload')} Добавить</button></div>
-    <div class="tiny muted mt8" style="line-height:1.4">Порядок: спереди → сзади → на модели. Детали (шов, ткань, логотип) — тип «Деталь», с подписью и точкой на фото модели. Фото сжимаются автоматически.</div>
-    <div class="imgs mt12">${imgs.length ? imgs.map((im, i) => `<div class="imgcard">
-      <div class="im"><img src="${esc(im.thumb || im.url)}" alt="">${im.pin_x !== null && im.pin_x !== undefined && im.kind === 'detail' ? `<span class="tag" style="font-size:10px">📍</span>` : ''}</div>
-      <div><select class="inp" data-f="img.${im.id}.kind">${Object.entries(KIND_RU).map(([k, l]) => `<option value="${k}" ${im.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-        ${im.kind === 'detail' ? `<input class="inp mt8" style="margin-top:6px" placeholder="Подпись: Двойной шов" data-f="img.${im.id}.title" value="${esc(im.title)}" maxlength="60">
-          <textarea class="inp" style="margin-top:6px" placeholder="Пояснение для покупателя" data-f="img.${im.id}.description" maxlength="400">${esc(im.description)}</textarea>` : ''}
-        <div class="minibtns">${i > 0 ? `<button data-a="imup" data-id="${im.id}">↑</button>` : ''}${i < imgs.length - 1 ? `<button data-a="imdown" data-id="${im.id}">↓</button>` : ''}
-          ${im.kind === 'detail' ? `<button data-a="impin" data-id="${im.id}">📍 Точка</button>` : ''}<button data-a="imdel" data-id="${im.id}" style="color:var(--bad)">Удалить</button></div></div></div>`).join('') : '<div class="small muted">Фото пока нет</div>'}</div>
-  </div>`;
+`;
 }
 
 async function loadAdminBasics() {
@@ -871,8 +896,10 @@ async function compress(file, maxSide, q, preferWebp) {
   if (!blob || blob.type !== 'image/webp') blob = await canvasBlob(cv, 'image/jpeg', q);
   return { blob, mime: blob.type, b64: await blobB64(blob), url: URL.createObjectURL(blob) };
 }
-function pickFiles(multiple) {
+// mode 'files' — открыть файлы телефона (Android: менеджер файлов, iPhone: «Файлы»), иначе — галерея/камера
+function pickFiles(multiple, mode) {
   return new Promise((res) => {
+    $file.accept = mode === 'files' ? '.jpg,.jpeg,.png,.webp,.heic,.heif' : 'image/*';
     $file.multiple = !!multiple; $file.value = '';
     $file.onchange = () => res(Array.from($file.files || []));
     $file.click();
@@ -904,6 +931,11 @@ document.addEventListener('change', (ev) => {
   const f = el.dataset.f;
   if (f === 'edit.product.category_id' && !S.admin.edit.product.size_chart_id) render();
 });
+document.addEventListener('change', (ev) => {
+  const el = ev.target.closest('select[data-sort]');
+  if (!el) return;
+  S.sort = el.value; store.set('sort', S.sort); render();
+});
 document.addEventListener('change', async (ev) => {
   const el = ev.target.closest('select[data-staffrole]');
   if (!el) return;
@@ -922,6 +954,14 @@ const A_ = {
   section: (el) => { S.section = el.dataset.v; S.category = null; S.tag = null; store.set('section', S.section); haptic(); render(); },
   cat: (el) => { S.category = S.category === el.dataset.id ? null : el.dataset.id; haptic(); render(); },
   tag: (el) => { S.tag = el.dataset.v || null; haptic(); render(); },
+  fav: (el, ev) => {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    const id = el.dataset.id;
+    const on = !isFav(id);
+    S.fav = on ? [...S.fav, id] : S.fav.filter((x) => x !== id);
+    saveFav(); haptic(); toast(t(on ? 'fav_add' : 'fav_del')); render();
+  },
+  favonly: () => { S.favOnly = !S.favOnly; haptic(); render(); },
   age: (el) => { S.kidsAge = S.kidsAge === el.dataset.v ? null : el.dataset.v; store.set('kidsAge', S.kidsAge); haptic(); render(); },
   slide: (el) => scrollToSlide(Number(el.dataset.i)),
   pin: (el) => { S.prod.detail = S.prod.detail === el.dataset.id ? null : el.dataset.id; haptic(); render(); },
@@ -1003,24 +1043,36 @@ const A_ = {
     try { await api('admin_delete_product', { id: P.id }); toast('Товар удалён'); S.admin.products = null; S.admin.edit = null; loadAll().catch(() => {}); go('#/admin/products', true); }
     catch (e) { toast(errText(e.message)); }
   },
-  addimg: async () => {
-    if (!S.admin.edit.product.id) { const ok = await saveProduct(true); if (!ok) return; }
-    const E = S.admin.edit; // после первого сохранения объект редактирования пересоздаётся
-    const files = await pickFiles(true); if (!files.length) return;
-    let n = 0;
-    for (const f of files.slice(0, 12)) {
-      n++; toast(`Загружаем фото ${n} из ${files.length}…`);
+  addimg: async (el) => {
+    // сначала выбор фото, потом (если товар новый) — черновик в базе, чтобы было куда сохранить
+    const files = (await pickFiles(true, el && el.dataset.mode)).slice(0, 20); if (!files.length) return;
+    if (!S.admin.edit.product.id) { const ok = await saveProduct(true, true); if (!ok) return; }
+    const pid = S.admin.edit.product.id;
+    S.admin.uploading = { done: 0, total: files.length }; render();
+    let failed = 0;
+    for (const f of files) {
       try {
-        const full = await compress(f, 1600, 0.82, true);
-        const thumb = await compress(f, 600, 0.78, true);
+        // 1) оригинал в полном качестве — напрямую в закрытое хранилище Supabase
+        let original_path = null;
+        try {
+          const ext = ((f.name || '').split('.').pop() || 'jpg').toLowerCase();
+          const u = await api('admin_original_url', { product_id: pid, ext });
+          const put = await fetch(u.url, { method: 'PUT', headers: { 'content-type': f.type || 'image/jpeg', 'x-upsert': 'false' }, body: f });
+          if (put.ok) original_path = u.path;
+        } catch (e) { console.warn('original', e); }
+        // 2) копии для витрины: большая и маленькая
+        const full = await compress(f, 2000, 0.86, true);
+        const thumb = await compress(f, 640, 0.8, true);
         const kinds = S.admin.edit.images.map((i) => i.kind);
         const kind = !kinds.includes('front') ? 'front' : !kinds.includes('back') ? 'back' : !kinds.includes('model') ? 'model' : 'other';
-        const r = await api('admin_upload_image', { product_id: S.admin.edit.product.id, kind, mime: full.mime, full: full.b64, thumb: thumb.b64 });
-        S.admin.edit.images.push(r.image); render();
-      } catch (e) { toast(errText(e.message)); }
+        const r = await api('admin_upload_image', { product_id: pid, kind, mime: full.mime, full: full.b64, thumb: thumb.b64, original_path });
+        S.admin.edit.images.push(r.image);
+      } catch (e) { failed++; console.error(e); }
+      S.admin.uploading.done++; render();
     }
-    toast('Фото загружены. Не забудьте нажать «Сохранить».');
-    S.admin.products = null; await loadAdminBasics();
+    S.admin.uploading = null;
+    await saveProduct(true, true).catch(() => {});
+    toast(failed ? `Загружено ${files.length - failed} из ${files.length}. Остальные попробуйте ещё раз.` : 'Фото загружены');
   },
   imup: (el) => moveImg(el.dataset.id, -1),
   imdown: (el) => moveImg(el.dataset.id, 1),
@@ -1096,11 +1148,14 @@ function moveImg(id, d) {
   E.images = arr; render();
 }
 
-async function saveProduct(silent) {
+async function saveProduct(silent, draft) {
   const A = S.admin; const E = A.edit; const P = E.product;
   const price = Number(String(P.price).replace(/\D/g, ''));
-  if (!P.name.trim()) { toast('Укажите название'); return false; }
-  if (!price) { toast('Укажите цену'); return false; }
+  // черновик (при добавлении фото в новый товар): можно без названия и цены, товар остаётся скрытым
+  if (draft && !P.name.trim()) P.name = 'Новый товар';
+  if (!draft && !P.name.trim()) { toast('Укажите название'); return false; }
+  if (!draft && !price) { toast('Укажите цену'); return false; }
+  if (draft && !price) P.active = false;
   const variants = E.variants.filter((v) => String(v.size).trim()).map((v) => ({ ...v, stock: Number(String(v.stock).replace(/\D/g, '')) || 0 }));
   A.saving = true; if (!silent) render();
   try {
@@ -1136,6 +1191,7 @@ document.addEventListener('click', (ev) => {
 
 // ---------------------------------------------------------------- запуск
 async function boot() {
+  loadCloudFav();
   try {
     if (TG) {
       TG.ready(); TG.expand();
@@ -1145,7 +1201,7 @@ async function boot() {
     }
     document.documentElement.lang = LANG;
     if (DEMO && !window.ZAREX_DEMO) {
-      await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'demo.js?v=1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'demo.js?v=2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     }
     if (!DEMO && !(TG && TG.initData)) {
       $app.innerHTML = `<div class="empty" style="padding-top:30vh"><img src="img/logo.png" alt="" style="width:72px;height:72px;border-radius:50%;margin:0 auto 16px">${t('open_in_tg')}</div>`;
