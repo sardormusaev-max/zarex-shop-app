@@ -30,7 +30,7 @@ const T = {
     cart_empty: 'Корзина пуста', to_catalog: 'В каталог', checkout: 'Оформить заказ',
     goods: 'Товары', delivery: 'Доставка', next_step: 'на следующем шаге', total: 'Итого', to_pay: 'К оплате',
     deliv_hint: 'По Бухаре доставит курьер. В другие области отправим через BTS, доставку оплатите при получении.',
-    unavailable: 'Нет в наличии — удалите из корзины', only_left: (n) => `Осталось ${n} шт.`, fav: 'Избранное', profile: 'Профиль', my_data: 'Мои данные', my_data_hint: 'Подставятся при следующем заказе', save: 'Сохранить', saved: 'Сохранено', language: 'Язык', share_phone: 'Поделиться номером из Telegram', phone_shared: 'Номер добавлен', fav_hint: 'Товары, на которых вы нажали ♡', orders_hint: 'Статусы, чеки и история', all_sections: 'Все разделы', fav_empty: 'В избранном пока пусто. Нажмите ♡ на товаре, чтобы сохранить его.', fav_add: 'Добавлено в избранное', fav_del: 'Убрано из избранного', sort_default: 'Сначала популярные', sort_new: 'Сначала новинки', sort_cheap: 'Сначала дешевле', sort_exp: 'Сначала дороже',
+    unavailable: 'Нет в наличии — удалите из корзины', only_left: (n) => `Осталось ${n} шт.`, soon_t: 'Скоро открытие', soon_d: 'Мы наполняем каталог ZAREX. Совсем скоро здесь появятся новые коллекции — загляните чуть позже.', soon_ig: 'Пока — в Instagram', fav: 'Избранное', profile: 'Профиль', my_data: 'Мои данные', my_data_hint: 'Подставятся при следующем заказе', save: 'Сохранить', saved: 'Сохранено', language: 'Язык', share_phone: 'Поделиться номером из Telegram', phone_shared: 'Номер добавлен', fav_hint: 'Товары, на которых вы нажали ♡', orders_hint: 'Статусы, чеки и история', all_sections: 'Все разделы', fav_empty: 'В избранном пока пусто. Нажмите ♡ на товаре, чтобы сохранить его.', fav_add: 'Добавлено в избранное', fav_del: 'Убрано из избранного', sort_default: 'Сначала популярные', sort_new: 'Сначала новинки', sort_cheap: 'Сначала дешевле', sort_exp: 'Сначала дороже',
     contacts: 'Контакты', name: 'Имя', phone: 'Телефон',
     bukhara: 'Бухара', bukhara_d: 'курьер до двери', region: 'Другой регион', region_d: 'BTS, оплата при получении',
     address_bukhara: 'Адрес в Бухаре', city: 'Город / район', bts_point: 'Пункт BTS или адрес', comment: 'Комментарий (необязательно)',
@@ -65,7 +65,7 @@ const T = {
     cart_empty: 'Savat bo‘sh', to_catalog: 'Katalogga', checkout: 'Buyurtma berish',
     goods: 'Mahsulotlar', delivery: 'Yetkazib berish', next_step: 'keyingi bosqichda', total: 'Jami', to_pay: 'To‘lovga',
     deliv_hint: 'Buxoro bo‘ylab kuryer yetkazadi. Boshqa viloyatlarga BTS orqali yuboramiz, yetkazish haqini olishda to‘laysiz.',
-    unavailable: 'Sotuvda yo‘q — savatdan o‘chiring', only_left: (n) => `${n} dona qoldi`, fav: 'Saralangan', profile: 'Profil', my_data: 'Ma’lumotlarim', my_data_hint: 'Keyingi buyurtmada avtomatik qo‘yiladi', save: 'Saqlash', saved: 'Saqlandi', language: 'Til', share_phone: 'Telegramdagi raqamni yuborish', phone_shared: 'Raqam qo‘shildi', fav_hint: '♡ bosilgan mahsulotlar', orders_hint: 'Holatlar, cheklar va tarix', all_sections: 'Barcha bo‘limlar', fav_empty: 'Saralanganlar hozircha bo‘sh. Saqlash uchun mahsulotdagi ♡ ni bosing.', fav_add: 'Saralanganlarga qo‘shildi', fav_del: 'Saralanganlardan olindi', sort_default: 'Avval ommabop', sort_new: 'Avval yangilari', sort_cheap: 'Avval arzonlari', sort_exp: 'Avval qimmatlari',
+    unavailable: 'Sotuvda yo‘q — savatdan o‘chiring', only_left: (n) => `${n} dona qoldi`, soon_t: 'Tez orada ochiladi', soon_d: 'ZAREX katalogini to‘ldirmoqdamiz. Tez orada yangi kolleksiyalar paydo bo‘ladi — birozdan so‘ng kiring.', soon_ig: 'Hozircha — Instagramda', fav: 'Saralangan', profile: 'Profil', my_data: 'Ma’lumotlarim', my_data_hint: 'Keyingi buyurtmada avtomatik qo‘yiladi', save: 'Saqlash', saved: 'Saqlandi', language: 'Til', share_phone: 'Telegramdagi raqamni yuborish', phone_shared: 'Raqam qo‘shildi', fav_hint: '♡ bosilgan mahsulotlar', orders_hint: 'Holatlar, cheklar va tarix', all_sections: 'Barcha bo‘limlar', fav_empty: 'Saralanganlar hozircha bo‘sh. Saqlash uchun mahsulotdagi ♡ ni bosing.', fav_add: 'Saralanganlarga qo‘shildi', fav_del: 'Saralanganlardan olindi', sort_default: 'Avval ommabop', sort_new: 'Avval yangilari', sort_cheap: 'Avval arzonlari', sort_exp: 'Avval qimmatlari',
     contacts: 'Aloqa', name: 'Ism', phone: 'Telefon',
     bukhara: 'Buxoro', bukhara_d: 'eshikkacha kuryer', region: 'Boshqa viloyat', region_d: 'BTS, olishda to‘lov',
     address_bukhara: 'Buxorodagi manzil', city: 'Shahar / tuman', bts_point: 'BTS punkti yoki manzil', comment: 'Izoh (ixtiyoriy)',
@@ -92,7 +92,7 @@ const ERR = {
     ITEM_UNAVAILABLE: 'Один из товаров больше недоступен. Проверьте корзину.',
     UNAUTHORIZED: 'Сессия устарела. Закройте и снова откройте магазин через бота.',
     NAME_REQUIRED: 'Укажите имя', PHONE_REQUIRED: 'Укажите телефон полностью', ADDRESS_REQUIRED: 'Укажите адрес',
-    CITY_REQUIRED: 'Укажите город или район', BAD_IMAGE: 'Не удалось открыть фото — попробуйте выбрать его ещё раз', SELF_LOCK: 'Нельзя снять права владельца с самого себя', USER_NOT_FOUND: 'Бот не знает этого человека: пусть сначала откроет @zarex_wear_bot и нажмёт «Старт»', CART_EMPTY: 'Корзина пуста', FILE_TOO_BIG: 'Файл слишком большой',
+    CITY_REQUIRED: 'Укажите город или район', SHOP_CLOSED: 'Магазин скоро откроется — заказы пока не принимаются', BAD_IMAGE: 'Не удалось открыть фото — попробуйте выбрать его ещё раз', SELF_LOCK: 'Нельзя снять права владельца с самого себя', USER_NOT_FOUND: 'Бот не знает этого человека: пусть сначала откроет @zarex_wear_bot и нажмёт «Старт»', CART_EMPTY: 'Корзина пуста', FILE_TOO_BIG: 'Файл слишком большой',
     FORBIDDEN: 'Нет доступа', OWNER_ONLY: 'Только для владельца', BAD_TRANSITION: 'Статус уже изменён — обновите заказ',
     DUPLICATE_VARIANT: 'Размер с таким цветом указан дважды', NETWORK: 'Нет связи. Проверьте интернет.',
     RECEIPT_NOT_ALLOWED: 'К этому заказу чек уже не прикрепить', BAD_QTY: 'Неверное количество',
@@ -102,7 +102,7 @@ const ERR = {
     ITEM_UNAVAILABLE: 'Mahsulotlardan biri endi mavjud emas. Savatni tekshiring.',
     UNAUTHORIZED: 'Sessiya eskirdi. Do‘konni bot orqali qayta oching.',
     NAME_REQUIRED: 'Ismni kiriting', PHONE_REQUIRED: 'Telefonni to‘liq kiriting', ADDRESS_REQUIRED: 'Manzilni kiriting',
-    CITY_REQUIRED: 'Shahar yoki tumanni kiriting', USER_NOT_FOUND: 'Bot bu odamni tanimaydi: avval botni ochib «Start» bossin', CART_EMPTY: 'Savat bo‘sh', FILE_TOO_BIG: 'Fayl juda katta',
+    CITY_REQUIRED: 'Shahar yoki tumanni kiriting', SHOP_CLOSED: 'Do‘kon tez orada ochiladi — buyurtmalar hozircha qabul qilinmaydi', USER_NOT_FOUND: 'Bot bu odamni tanimaydi: avval botni ochib «Start» bossin', CART_EMPTY: 'Savat bo‘sh', FILE_TOO_BIG: 'Fayl juda katta',
     NETWORK: 'Internet aloqasi yo‘q.', RECEIPT_NOT_ALLOWED: 'Bu buyurtmaga chek biriktirib bo‘lmaydi',
   },
 };
@@ -265,6 +265,7 @@ function loadCloudFav() {
   try { CS.getItem('fav', (err, v) => { if (err || !v) return; try { const a = JSON.parse(v); if (Array.isArray(a)) { S.fav = [...new Set([...a, ...S.fav])]; store.set('fav', S.fav); render(); } } catch {} }); } catch {}
 }
 const isFav = (id) => S.fav.includes(id);
+const shopClosed = () => !!(S.data && S.data.shop && S.data.shop.closed === '1');
 const canShareContact = () => !!(TG && TG.requestContact && TG.isVersionAtLeast && TG.isVersionAtLeast('6.9'));
 function askContact() {
   return new Promise((res) => {
@@ -320,7 +321,9 @@ async function render(scrollTop = false) {
   let html = '';
   setBottom('');
   try {
-    switch (parts[0] || '') {
+    const gate = shopClosed() && !isStaff() && !['me', 'orders'].includes(parts[0] || '');
+    if (gate) html = viewSoon();
+    else switch (parts[0] || '') {
       case '': html = viewCatalog(); break;
       case 'p': html = viewProduct(parts[1]); break;
       case 'cart': html = viewCart(); break;
@@ -404,7 +407,8 @@ function viewCatalog() {
 
   if (S.cart.length) setBottom(`<a class="btn between" href="#/cart"><span>${t('cart')} · ${cartCount()}</span><span>${money(cartTotal())}</span></a>`);
 
-  return `${header()}
+  const closedNote = shopClosed() ? `<a class="card mt12 small" href="#/admin/settings" style="display:block;background:var(--warnbg);color:var(--warn);font-weight:700;text-decoration:none">🔒 Магазин закрыт для покупателей (режим «Скоро открытие»). Вы видите его как сотрудник. Открыть — в Настройках.</a>` : '';
+  return `${header()}${closedNote}
     <div class="seg mt12" style="grid-template-columns:repeat(3,1fr)">${['women', 'men', 'kids'].map((s) => `<button class="${sec === s ? 'on' : ''}" data-a="section" data-v="${s}">${t(s)}</button>`).join('')}</div>
     ${kids}${bento}${chips}${all.length ? tools : ''}${grid}`;
 }
@@ -424,6 +428,15 @@ function productCard(p) {
     <div class="pprice">${money(p.price)}${d ? `<span class="strike">${money(p.old_price)}</span><span class="disc">−${d}%</span>` : ''}</div>
     ${!sold && st <= 3 ? `<div class="lowst">${t('only_left', st)}</div>` : ''}
   </a>`;
+}
+
+// ---------- «скоро открытие» (магазин закрыт для покупателей, сотрудники работают как обычно)
+function viewSoon() {
+  const ig = (S.data.shop && S.data.shop.instagram) || '';
+  return `<div class="soon"><img src="img/logo.png" alt="ZAREX"><div class="h1 mt16">${t('soon_t')}</div>
+    <div class="muted mt8" style="line-height:1.5;max-width:300px">${t('soon_d')}</div>
+    ${ig ? `<a class="btn light sm mt16" style="width:auto;padding:0 18px" data-a="extlink" data-url="https://instagram.com/${esc(ig)}" href="https://instagram.com/${esc(ig)}">${t('soon_ig')} · @${esc(ig)}</a>` : ''}
+    <a class="small muted mt16" href="#/me" style="text-decoration:underline">${t('profile')}</a></div>`;
 }
 
 // ---------- профиль покупателя
@@ -844,7 +857,11 @@ async function adminSettingsView() {
   const owner = S.data.me.role === 'owner';
   const inp = (path, label, ph2 = '', extra = '') => `<label class="field"><span>${label}</span><input class="inp" data-f="sf.${path}" value="${esc(path.split('.').reduce((o, k) => (o || {})[k], F) ?? '')}" placeholder="${esc(ph2)}" ${extra}></label>`;
   const ownerOnly = (html) => (owner ? html : '');
+  const closed = (s.shop || {}).closed === '1';
   return `
+  <div class="card mt12" style="${closed ? 'background:var(--warnbg)' : ''}"><div class="row between"><div><div class="b">Магазин открыт для покупателей</div>
+    <div class="small muted mt8" style="line-height:1.4">${closed ? 'Сейчас закрыт: покупатели видят заставку «Скоро открытие». Вы и сотрудники работаете с товарами как обычно.' : 'Открыт: покупатели видят каталог и могут заказывать.'}</div></div>
+    <button class="switch${closed ? '' : ' on'}" data-a="shopopen" style="flex:none;margin-left:12px"></button></div></div>
   ${owner ? '' : '<div class="card mt12 small muted">Номер карты и уведомления меняет только владелец.</div>'}
   ${ownerOnly(`<div class="card mt12"><div class="b">Оплата</div>
     ${inp('payment.card_number', 'Номер карты для переводов', '8600 0000 0000 0000', 'inputmode="numeric"')}
@@ -1090,6 +1107,7 @@ const A_ = {
     catch (e) { el.disabled = false; haptic('err'); toast(errText(e.message)); render(); }
   },
   openimg: (el) => openSheet('img', { url: el.dataset.url }),
+  extlink: (el) => { const u = el.dataset.url; if (TG && TG.openLink && TG.initData) TG.openLink(u); else window.open(u, '_blank'); },
   tglink: (el, ev) => { if (TG && TG.openTelegramLink && TG.initData) { ev.preventDefault(); TG.openTelegramLink(el.dataset.url); } },
   asec: (el) => { S.admin.section = el.dataset.v; render(); },
   newprod: () => { S.admin.edit = null; go('#/admin/product/new'); },
@@ -1161,6 +1179,16 @@ const A_ = {
   pinclear: () => { if (sheetState) { sheetState.data.img.pin_x = null; sheetState.data.img.pin_y = null; drawSheet(); } },
   sheetclose: () => { closeSheet(); render(); },
   sheetbg: (el, ev) => { if (ev.target === el) { closeSheet(); render(); } },
+  shopopen: async () => {
+    const cur = (S.admin.settings && S.admin.settings.settings && S.admin.settings.settings.shop) || S.data.shop || {};
+    const closing = cur.closed !== '1';
+    if (!(await confirmBox(closing ? 'Закрыть магазин для покупателей? Они увидят заставку «Скоро открытие».' : 'Открыть магазин для всех покупателей?'))) return;
+    try {
+      await api('admin_save_settings', { key: 'shop', value: { ...cur, closed: closing ? '1' : '' } });
+      haptic('ok'); toast(closing ? 'Магазин закрыт для покупателей' : 'Магазин открыт 🎉');
+      S.admin.settingsStale = true; S.admin.sf = null; await loadAll(); render();
+    } catch (e) { toast(errText(e.message)); }
+  },
   savesett: async (el) => {
     const k = el.dataset.k; const v = { ...S.admin.sf[k] };
     if (k === 'delivery') v.bukhara_price = Number(String(v.bukhara_price || 0).replace(/\D/g, '')) || 0;
