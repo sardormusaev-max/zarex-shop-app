@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <style>
 :root{
   --bg:#F1F1F2; --card:#FFFFFF; --ink:#0B0D12; --ink2:#474B53; --muted:#5E626B; --line:#E2E2E5;
@@ -101,6 +101,14 @@ html,body{overflow-x:hidden}
 .favbtn svg,.favtop svg{width:18px;height:18px}
 .favbtn.on,.favtop.on{color:#C8102E}
 .favbtn.on svg,.favtop.on svg{fill:#C8102E}
+.prow{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none;color:inherit;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:none}
+.prow>svg{width:16px;height:16px;color:var(--muted)}
+.prow .pic{width:40px;height:40px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
+.prow .pic svg{width:20px;height:20px}
+.prow .cnt{min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 7px}
+.iconbtn .dot{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#C8102E}
+.btn svg{width:18px;height:18px}
 .favtop{position:absolute;right:12px;top:12px;z-index:3}
 .sortsel{height:36px;border-radius:18px;border:none;background:var(--card);font-size:13px;font-weight:600;padding:0 30px 0 14px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230B0D12' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;color:var(--ink);max-width:60%}
 .chip svg{width:14px;height:14px;vertical-align:-2px}
@@ -253,6 +261,6 @@ table.sc input{width:100%;min-width:52px;border:none;background:var(--bg);border
 <div id="bottom"></div>
 <div id="layer"></div>
 <input type="file" id="file" accept="image/*" class="hidden">
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

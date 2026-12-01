@@ -30,7 +30,7 @@ const T = {
     cart_empty: 'Корзина пуста', to_catalog: 'В каталог', checkout: 'Оформить заказ',
     goods: 'Товары', delivery: 'Доставка', next_step: 'на следующем шаге', total: 'Итого', to_pay: 'К оплате',
     deliv_hint: 'По Бухаре доставит курьер. В другие области отправим через BTS, доставку оплатите при получении.',
-    unavailable: 'Нет в наличии — удалите из корзины', only_left: (n) => `Осталось ${n} шт.`, fav: 'Избранное', fav_empty: 'В избранном пока пусто. Нажмите ♡ на товаре, чтобы сохранить его.', fav_add: 'Добавлено в избранное', fav_del: 'Убрано из избранного', sort_default: 'Сначала популярные', sort_new: 'Сначала новинки', sort_cheap: 'Сначала дешевле', sort_exp: 'Сначала дороже',
+    unavailable: 'Нет в наличии — удалите из корзины', only_left: (n) => `Осталось ${n} шт.`, fav: 'Избранное', profile: 'Профиль', my_data: 'Мои данные', my_data_hint: 'Подставятся при следующем заказе', save: 'Сохранить', saved: 'Сохранено', language: 'Язык', share_phone: 'Поделиться номером из Telegram', phone_shared: 'Номер добавлен', fav_hint: 'Товары, на которых вы нажали ♡', orders_hint: 'Статусы, чеки и история', all_sections: 'Все разделы', fav_empty: 'В избранном пока пусто. Нажмите ♡ на товаре, чтобы сохранить его.', fav_add: 'Добавлено в избранное', fav_del: 'Убрано из избранного', sort_default: 'Сначала популярные', sort_new: 'Сначала новинки', sort_cheap: 'Сначала дешевле', sort_exp: 'Сначала дороже',
     contacts: 'Контакты', name: 'Имя', phone: 'Телефон',
     bukhara: 'Бухара', bukhara_d: 'курьер до двери', region: 'Другой регион', region_d: 'BTS, оплата при получении',
     address_bukhara: 'Адрес в Бухаре', city: 'Город / район', bts_point: 'Пункт BTS или адрес', comment: 'Комментарий (необязательно)',
@@ -65,7 +65,7 @@ const T = {
     cart_empty: 'Savat bo‘sh', to_catalog: 'Katalogga', checkout: 'Buyurtma berish',
     goods: 'Mahsulotlar', delivery: 'Yetkazib berish', next_step: 'keyingi bosqichda', total: 'Jami', to_pay: 'To‘lovga',
     deliv_hint: 'Buxoro bo‘ylab kuryer yetkazadi. Boshqa viloyatlarga BTS orqali yuboramiz, yetkazish haqini olishda to‘laysiz.',
-    unavailable: 'Sotuvda yo‘q — savatdan o‘chiring', only_left: (n) => `${n} dona qoldi`, fav: 'Saralangan', fav_empty: 'Saralanganlar hozircha bo‘sh. Saqlash uchun mahsulotdagi ♡ ni bosing.', fav_add: 'Saralanganlarga qo‘shildi', fav_del: 'Saralanganlardan olindi', sort_default: 'Avval ommabop', sort_new: 'Avval yangilari', sort_cheap: 'Avval arzonlari', sort_exp: 'Avval qimmatlari',
+    unavailable: 'Sotuvda yo‘q — savatdan o‘chiring', only_left: (n) => `${n} dona qoldi`, fav: 'Saralangan', profile: 'Profil', my_data: 'Ma’lumotlarim', my_data_hint: 'Keyingi buyurtmada avtomatik qo‘yiladi', save: 'Saqlash', saved: 'Saqlandi', language: 'Til', share_phone: 'Telegramdagi raqamni yuborish', phone_shared: 'Raqam qo‘shildi', fav_hint: '♡ bosilgan mahsulotlar', orders_hint: 'Holatlar, cheklar va tarix', all_sections: 'Barcha bo‘limlar', fav_empty: 'Saralanganlar hozircha bo‘sh. Saqlash uchun mahsulotdagi ♡ ni bosing.', fav_add: 'Saralanganlarga qo‘shildi', fav_del: 'Saralanganlardan olindi', sort_default: 'Avval ommabop', sort_new: 'Avval yangilari', sort_cheap: 'Avval arzonlari', sort_exp: 'Avval qimmatlari',
     contacts: 'Aloqa', name: 'Ism', phone: 'Telefon',
     bukhara: 'Buxoro', bukhara_d: 'eshikkacha kuryer', region: 'Boshqa viloyat', region_d: 'BTS, olishda to‘lov',
     address_bukhara: 'Buxorodagi manzil', city: 'Shahar / tuman', bts_point: 'BTS punkti yoki manzil', comment: 'Izoh (ixtiyoriy)',
@@ -168,6 +168,9 @@ const ICONS = {
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
   down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   pin: '<circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.5 7-11a7 7 0 10-14 0c0 4.5 7 11 7 11z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
   heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
@@ -210,6 +213,16 @@ async function api(action, body = {}) {
 
 async function loadAll() {
   S.data = await api('bootstrap');
+  const me = S.data.me || {};
+  // данные для заказа: если на этом телефоне пусто — берём из базы
+  if (!S.form.name && me.name) S.form.name = me.name;
+  if (String(S.form.phone).replace(/\D/g, '').length < 5 && me.phone) S.form.phone = me.phone;
+  // избранное: объединяем телефон и базу; что есть только на телефоне — досылаем в базу
+  if (Array.isArray(me.favorites)) {
+    const missing = S.fav.filter((id) => !me.favorites.includes(id));
+    S.fav = [...new Set([...me.favorites, ...S.fav])]; saveFav();
+    if (missing.length && !DEMO) api('fav_set', { product_ids: missing, on: true }).catch(() => {});
+  }
   // убираем из корзины то, чего больше нет
   S.cart = S.cart.filter((c) => findVariant(c.variant_id));
   saveCart();
@@ -252,6 +265,17 @@ function loadCloudFav() {
   try { CS.getItem('fav', (err, v) => { if (err || !v) return; try { const a = JSON.parse(v); if (Array.isArray(a)) { S.fav = [...new Set([...a, ...S.fav])]; store.set('fav', S.fav); render(); } } catch {} }); } catch {}
 }
 const isFav = (id) => S.fav.includes(id);
+const canShareContact = () => !!(TG && TG.requestContact && TG.isVersionAtLeast && TG.isVersionAtLeast('6.9'));
+function askContact() {
+  return new Promise((res) => {
+    try {
+      TG.requestContact((ok, resp) => {
+        const ph = ok && resp && resp.responseUnsafe && resp.responseUnsafe.contact && resp.responseUnsafe.contact.phone_number;
+        res(ph ? (String(ph).startsWith('+') ? String(ph) : '+' + ph) : null);
+      });
+    } catch { res(null); }
+  });
+}
 const discount = (p) => (p.old_price && p.old_price > p.price ? Math.round((1 - p.price / p.old_price) * 100) : 0);
 function cartCount() { return S.cart.reduce((s, c) => s + c.qty, 0); }
 function cartLines() {
@@ -302,6 +326,8 @@ async function render(scrollTop = false) {
       case 'cart': html = viewCart(); break;
       case 'checkout': html = viewCheckout(); break;
       case 'orders': html = await viewOrders(); break;
+      case 'me': html = viewProfile(); break;
+      case 'fav': html = viewFav(); break;
       case 'admin':
         if (!isStaff()) { go('#/', true); return; }
         html = await viewAdmin(parts.slice(1));
@@ -326,9 +352,8 @@ function header() {
   return `<div class="top">
     <div class="brand"><img src="img/logo.png" alt="ZAREX"><div class="grow"><div class="t1">${esc((S.data.shop && S.data.shop.name) || 'ZAREX')}</div><div class="t2">${String((S.data.shop && S.data.shop.tagline) || 'Activewear · Бухара').split('·').map((x) => `<span>${esc(x.trim())}</span>`).join('')}</div></div></div>
     <div class="row" style="gap:8px">
-      <button class="lang" data-a="lang">${LANG === 'ru' ? 'UZ' : 'RU'}</button>
       ${isStaff() ? `<a class="iconbtn" href="#/admin" aria-label="${t('admin')}">${icon('gear')}</a>` : ''}
-      <a class="iconbtn" href="#/orders" aria-label="${t('my_orders')}">${icon('box')}</a>
+      <a class="iconbtn" href="#/me" aria-label="${t('profile')}">${icon('user')}${S.fav.length ? `<span class="dot"></span>` : ''}</a>
       <a class="iconbtn" href="#/cart" aria-label="${t('cart')}">${icon('cart')}${n ? `<span class="badge">${n}</span>` : ''}</a>
     </div>
   </div>`;
@@ -352,7 +377,7 @@ function viewCatalog() {
   if (ord) list.sort(ord);
   list.sort((a, b) => (stockOf(b) > 0) - (stockOf(a) > 0));
   const favN = all.filter((p) => isFav(p.id)).length;
-  const tools = `<div class="row between mt12" style="gap:8px"><button class="chip${S.favOnly ? ' on' : ''}" data-a="favonly">${icon('heart', 2)} ${t('fav')}${favN ? ` · ${favN}` : ''}</button>
+  const tools = `<div class="row between mt12" style="gap:8px"><a class="chip" href="#/fav" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:inherit">${icon('heart', 2)} ${t('fav')}${S.fav.length ? ` · ${S.fav.length}` : ''}</a>
     <select class="sortsel" data-sort aria-label="sort">${['default', 'new', 'cheap', 'exp'].map((k) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${t('sort_' + k)}</option>`).join('')}</select></div>`;
 
   const tags = ['gym', 'run', 'daily'].filter((tg) => all.some((p) => (p.tags || []).includes(tg)));
@@ -399,6 +424,36 @@ function productCard(p) {
     <div class="pprice">${money(p.price)}${d ? `<span class="strike">${money(p.old_price)}</span><span class="disc">−${d}%</span>` : ''}</div>
     ${!sold && st <= 3 ? `<div class="lowst">${t('only_left', st)}</div>` : ''}
   </a>`;
+}
+
+// ---------- профиль покупателя
+function viewProfile() {
+  const me = S.data.me || {};
+  const f = S.form;
+  const nm = me.first_name || '';
+  const row = (href, ic, title, hint, extra = '') => `<a class="prow" href="${href}"><span class="pic">${icon(ic)}</span><span class="grow"><span class="b">${title}</span><span class="small muted" style="display:block;margin-top:2px">${hint}</span></span>${extra}${icon('chev', 2)}</a>`;
+  return `<div class="row"><button class="iconbtn" data-a="back">${icon('back', 2)}</button><div class="h1">${t('profile')}</div></div>
+  ${nm ? `<div class="small muted mt8">${esc(nm)}${me.tg_id ? ' · ID ' + me.tg_id : ''}</div>` : ''}
+  <div class="card mt12" style="padding:6px 14px">
+    ${row('#/orders', 'box', t('my_orders'), t('orders_hint'))}
+    ${row('#/fav', 'heart', t('fav'), t('fav_hint'), S.fav.length ? `<span class="cnt">${S.fav.length}</span>` : '')}
+  </div>
+  <div class="card mt12"><div class="b">${t('my_data')}</div><div class="small muted">${t('my_data_hint')}</div>
+    <label class="field"><span>${t('name')}</span><input class="inp" data-f="name" value="${esc(f.name)}" autocomplete="name" maxlength="80"></label>
+    <label class="field"><span>${t('phone')}</span><input class="inp" data-f="phone" value="${esc(f.phone)}" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+    ${canShareContact() ? `<button class="btn sm light mt8" style="background:var(--bg)" data-a="sharephone">${icon('phone')} ${t('share_phone')}</button>` : ''}
+    <button class="btn sm mt12" data-a="saveprofile">${t('save')}</button>
+  </div>
+  <div class="card mt12 row between"><div class="b">${t('language')}</div>
+    <div class="seg" style="grid-template-columns:1fr 1fr;width:150px"><button class="${LANG === 'ru' ? 'on' : ''}" data-a="setlang" data-v="ru">RU</button><button class="${LANG === 'uz' ? 'on' : ''}" data-a="setlang" data-v="uz">UZ</button></div></div>`;
+}
+
+function viewFav() {
+  const list = S.fav.map((id) => findProduct(id)).filter(Boolean);
+  const head = `<div class="row"><button class="iconbtn" data-a="back">${icon('back', 2)}</button><div class="h1">${t('fav')}</div></div>`;
+  if (!list.length) return head + `<div class="empty">${icon('heart', 1.4)}${t('fav_empty')}<div class="mt16"><a class="btn light sm" href="#/">${t('to_catalog')}</a></div></div>`;
+  if (S.cart.length) setBottom(`<a class="btn between" href="#/cart"><span>${t('cart')} · ${cartCount()}</span><span>${money(cartTotal())}</span></a>`);
+  return head + `<div class="small muted mt8">${t('all_sections')} · ${list.length}</div><div class="grid2 mt12">${list.map(productCard).join('')}</div>`;
 }
 
 // ---------- карточка товара
@@ -535,6 +590,7 @@ function viewCheckout() {
   <div class="card mt12"><div class="b">${t('contacts')}</div>
     <label class="field"><span>${t('name')}</span><input class="inp" data-f="name" value="${esc(f.name)}" autocomplete="name" maxlength="80"></label>
     <label class="field"><span>${t('phone')}</span><input class="inp" data-f="phone" value="${esc(f.phone)}" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+    ${canShareContact() && String(f.phone).replace(/\D/g, '').length < 12 ? `<button class="btn sm light mt8" style="background:var(--bg)" data-a="sharephone">${icon('phone')} ${t('share_phone')}</button>` : ''}
   </div>
   <div class="card mt12"><div class="b">${t('delivery')}</div>
     <div class="opt2 mt8">
@@ -689,13 +745,16 @@ async function adminProductsView() {
   const q = norm(A.q);
   const list = A.products.filter((p) => (A.section === 'all' || p.section === A.section) && (!q || norm(p.name).includes(q)));
   setBottom(`<button class="btn" data-a="newprod">${icon('plus', 2)} Добавить товар</button>`);
-  return `<div class="row mt12" style="gap:8px"><input class="inp" style="background:#fff" placeholder="Поиск по названию" data-f="admin.q" value="${esc(A.q)}"></div>
+  const top = A.products.filter((p) => p.fav_count > 0).sort((a, b) => b.fav_count - a.fav_count).slice(0, 5);
+  const topCard = top.length ? `<div class="card mt12"><div class="b">♥ Чаще всего в избранном</div><div class="tiny muted">Сколько покупателей сохранили товар — подсказка, что докупить или на что сделать скидку</div>
+    ${top.map((p, i) => `<a class="row between mt8" href="#/admin/product/${p.id}" style="text-decoration:none;color:inherit"><span class="small">${i + 1}. ${esc(p.name)}</span><b class="small" style="color:#C8102E">♥ ${p.fav_count}</b></a>`).join('')}</div>` : '';
+  return topCard + `<div class="row mt12" style="gap:8px"><input class="inp" style="background:#fff" placeholder="Поиск по названию" data-f="admin.q" value="${esc(A.q)}"></div>
     <div class="chips wrap mt8">${[['all', 'Все'], ['women', 'Женщинам'], ['men', 'Мужчинам'], ['kids', 'Детям']].map(([k, l]) => `<button class="chip${A.section === k ? ' on' : ''}" data-a="asec" data-v="${k}">${l}</button>`).join('')}</div>
     <div class="mt12" style="display:flex;flex-direction:column;gap:8px">${list.length ? list.map((p) => {
       const c = coverOf(p); const st = stockOf(p);
       return `<div class="arow"><a href="#/admin/product/${p.id}" class="row grow" style="text-decoration:none;color:inherit"><div class="im">${c ? `<img src="${esc(c.thumb || c.url)}" alt="">` : ''}</div>
         <div class="grow"><div class="b small" style="line-height:1.25">${esc(p.name)}</div><div class="small muted" style="margin-top:3px">${SEC_RU[p.section]} · ${rub(p.price)}</div>
-        <div class="small" style="margin-top:3px;color:${st ? 'var(--ok)' : 'var(--bad)'};font-weight:700">${st ? 'Остаток: ' + st + ' шт.' : 'Нет в наличии'} · ${(p.images || []).length} фото</div></div></a>
+        <div class="small" style="margin-top:3px;color:${st ? 'var(--ok)' : 'var(--bad)'};font-weight:700">${st ? 'Остаток: ' + st + ' шт.' : 'Нет в наличии'} · ${(p.images || []).length} фото${p.fav_count ? ` · <span style="color:#C8102E">♥ ${p.fav_count}</span>` : ''}</div></div></a>
         <button class="switch${p.active ? ' on' : ''}" data-a="toggleprod" data-id="${p.id}" aria-label="Показывать в магазине"></button></div>`;
     }).join('') : `<div class="empty">${icon('box', 1.4)}Товаров пока нет. Нажмите «Добавить товар».</div>`}</div>`;
 }
@@ -960,6 +1019,17 @@ const A_ = {
     const on = !isFav(id);
     S.fav = on ? [...S.fav, id] : S.fav.filter((x) => x !== id);
     saveFav(); haptic(); toast(t(on ? 'fav_add' : 'fav_del')); render();
+    if (!DEMO) api('fav_set', { product_id: id, on }).catch(() => {});
+  },
+  setlang: (el) => { LANG = el.dataset.v; store.set('lang', LANG); document.documentElement.lang = LANG; render(); },
+  sharephone: async () => {
+    const ph = await askContact();
+    if (!ph) return;
+    S.form.phone = ph; store.set('form', { ...store.get('form'), phone: ph }); haptic('ok'); toast(t('phone_shared')); render();
+  },
+  saveprofile: async () => {
+    store.set('form', { ...(store.get('form') || {}), name: S.form.name, phone: S.form.phone });
+    try { if (!DEMO) await api('save_profile', { name: S.form.name, phone: S.form.phone }); haptic('ok'); toast(t('saved')); } catch (e) { toast(errText(e.message)); }
   },
   favonly: () => { S.favOnly = !S.favOnly; haptic(); render(); },
   age: (el) => { S.kidsAge = S.kidsAge === el.dataset.v ? null : el.dataset.v; store.set('kidsAge', S.kidsAge); haptic(); render(); },
@@ -1201,7 +1271,7 @@ async function boot() {
     }
     document.documentElement.lang = LANG;
     if (DEMO && !window.ZAREX_DEMO) {
-      await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'demo.js?v=2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'demo.js?v=3'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     }
     if (!DEMO && !(TG && TG.initData)) {
       $app.innerHTML = `<div class="empty" style="padding-top:30vh"><img src="img/logo.png" alt="" style="width:72px;height:72px;border-radius:50%;margin:0 auto 16px">${t('open_in_tg')}</div>`;

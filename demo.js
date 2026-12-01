@@ -166,7 +166,9 @@ const actions = {
     o.status = b.status; event(o, b.status, 'Админка');
     return { order: orderJson(o) };
   },
-  admin_products: () => ({ products: clone(products) }),
+  admin_products: () => ({ products: clone(products).map((p, i) => ({ ...p, fav_count: [5, 3, 0, 1][i % 4] })) }),
+  fav_set: () => ({ ok: true }),
+  save_profile: () => ({ ok: true }),
   admin_save_product: (b) => {
     const src = b.product;
     let p = products.find((x) => x.id === src.id);
