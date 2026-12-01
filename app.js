@@ -92,7 +92,7 @@ const ERR = {
     ITEM_UNAVAILABLE: 'Один из товаров больше недоступен. Проверьте корзину.',
     UNAUTHORIZED: 'Сессия устарела. Закройте и снова откройте магазин через бота.',
     NAME_REQUIRED: 'Укажите имя', PHONE_REQUIRED: 'Укажите телефон полностью', ADDRESS_REQUIRED: 'Укажите адрес',
-    CITY_REQUIRED: 'Укажите город или район', CART_EMPTY: 'Корзина пуста', FILE_TOO_BIG: 'Файл слишком большой',
+    CITY_REQUIRED: 'Укажите город или район', USER_NOT_FOUND: 'Бот не знает этого человека: пусть сначала откроет @zarex_wear_bot и нажмёт «Старт»', CART_EMPTY: 'Корзина пуста', FILE_TOO_BIG: 'Файл слишком большой',
     FORBIDDEN: 'Нет доступа', OWNER_ONLY: 'Только для владельца', BAD_TRANSITION: 'Статус уже изменён — обновите заказ',
     DUPLICATE_VARIANT: 'Размер с таким цветом указан дважды', NETWORK: 'Нет связи. Проверьте интернет.',
     RECEIPT_NOT_ALLOWED: 'К этому заказу чек уже не прикрепить', BAD_QTY: 'Неверное количество',
@@ -102,7 +102,7 @@ const ERR = {
     ITEM_UNAVAILABLE: 'Mahsulotlardan biri endi mavjud emas. Savatni tekshiring.',
     UNAUTHORIZED: 'Sessiya eskirdi. Do‘konni bot orqali qayta oching.',
     NAME_REQUIRED: 'Ismni kiriting', PHONE_REQUIRED: 'Telefonni to‘liq kiriting', ADDRESS_REQUIRED: 'Manzilni kiriting',
-    CITY_REQUIRED: 'Shahar yoki tumanni kiriting', CART_EMPTY: 'Savat bo‘sh', FILE_TOO_BIG: 'Fayl juda katta',
+    CITY_REQUIRED: 'Shahar yoki tumanni kiriting', USER_NOT_FOUND: 'Bot bu odamni tanimaydi: avval botni ochib «Start» bossin', CART_EMPTY: 'Savat bo‘sh', FILE_TOO_BIG: 'Fayl juda katta',
     NETWORK: 'Internet aloqasi yo‘q.', RECEIPT_NOT_ALLOWED: 'Bu buyurtmaga chek biriktirib bo‘lmaydi',
   },
 };
@@ -312,7 +312,7 @@ function afterRender(parts) {
 function header() {
   const n = cartCount();
   return `<div class="top">
-    <div class="brand"><img src="img/logo.png" alt="ZAREX"><div class="grow"><div class="t1">${esc((S.data.shop && S.data.shop.name) || 'ZAREX')}</div><div class="t2">${esc((S.data.shop && S.data.shop.tagline) || 'Activewear · Бухара')}</div></div></div>
+    <div class="brand"><img src="img/logo.png" alt="ZAREX"><div class="grow"><div class="t1">${esc((S.data.shop && S.data.shop.name) || 'ZAREX')}</div><div class="t2">${String((S.data.shop && S.data.shop.tagline) || 'Activewear · Бухара').split('·').map((x) => `<span>${esc(x.trim())}</span>`).join('')}</div></div></div>
     <div class="row" style="gap:8px">
       <button class="lang" data-a="lang">${LANG === 'ru' ? 'UZ' : 'RU'}</button>
       ${isStaff() ? `<a class="iconbtn" href="#/admin" aria-label="${t('admin')}">${icon('gear')}</a>` : ''}
@@ -627,7 +627,7 @@ async function adminOrdersView() {
   const A = S.admin;
   if (!A.orders) { const r = await api('admin_orders', { status: A.status }); A.orders = r.orders; A.counts = r.counts || {}; }
   const filters = [['all', 'Все'], ['receipt_sent', 'Проверить чек'], ['new', 'Ждут оплату'], ['paid', 'Собрать'], ['shipped', 'В пути'], ['delivered', 'Доставлены'], ['cancelled', 'Отменены']];
-  const chips = `<div class="chips mt12">${filters.map(([k, l]) => `<button class="chip${A.status === k ? ' on' : ''}" data-a="afilter" data-v="${k}">${l}${k !== 'all' && A.counts[k] ? ` · ${A.counts[k]}` : ''}</button>`).join('')}</div>`;
+  const chips = `<div class="chips wrap mt12">${filters.map(([k, l]) => `<button class="chip${A.status === k ? ' on' : ''}" data-a="afilter" data-v="${k}">${l}${k !== 'all' && A.counts[k] ? ` · ${A.counts[k]}` : ''}</button>`).join('')}</div>`;
   const list = A.orders.length ? A.orders.map((o) => `<a class="arow" href="#/admin/orders/${o.id}">
       <div class="grow"><div class="row between"><div class="b">№${o.number} · ${esc(o.name)}</div><span class="pill st-${o.status}">${ST_ADMIN[o.status]}</span></div>
       <div class="small muted" style="margin-top:4px">${fmtDate(o.created_at)} · ${o.delivery_type === 'bukhara' ? 'Бухара' : 'BTS → ' + esc(o.city)} · <b style="color:var(--ink)">${rub(o.total)}</b></div>
@@ -666,7 +666,7 @@ async function adminProductsView() {
   const list = A.products.filter((p) => (A.section === 'all' || p.section === A.section) && (!q || norm(p.name).includes(q)));
   setBottom(`<button class="btn" data-a="newprod">${icon('plus', 2)} Добавить товар</button>`);
   return `<div class="row mt12" style="gap:8px"><input class="inp" style="background:#fff" placeholder="Поиск по названию" data-f="admin.q" value="${esc(A.q)}"></div>
-    <div class="chips mt8">${[['all', 'Все'], ['women', 'Женщинам'], ['men', 'Мужчинам'], ['kids', 'Детям']].map(([k, l]) => `<button class="chip${A.section === k ? ' on' : ''}" data-a="asec" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="chips wrap mt8">${[['all', 'Все'], ['women', 'Женщинам'], ['men', 'Мужчинам'], ['kids', 'Детям']].map(([k, l]) => `<button class="chip${A.section === k ? ' on' : ''}" data-a="asec" data-v="${k}">${l}</button>`).join('')}</div>
     <div class="mt12" style="display:flex;flex-direction:column;gap:8px">${list.length ? list.map((p) => {
       const c = coverOf(p); const st = stockOf(p);
       return `<div class="arow"><a href="#/admin/product/${p.id}" class="row grow" style="text-decoration:none;color:inherit"><div class="im">${c ? `<img src="${esc(c.thumb || c.url)}" alt="">` : ''}</div>
@@ -714,12 +714,7 @@ function adminProductEdit(id) {
     <label class="field"><span>Категория</span><select class="inp" data-f="edit.product.category_id"><option value="">— без категории —</option>${cats.map((c) => `<option value="${c.id}" ${P.category_id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
     <div class="opt2"><label class="field"><span>Цена, сум</span><input class="inp" data-f="edit.product.price" value="${esc(P.price)}" inputmode="numeric" placeholder="350000"></label>
       <label class="field"><span>Старая цена</span><input class="inp" data-f="edit.product.old_price" value="${esc(P.old_price)}" inputmode="numeric" placeholder="необязательно"></label></div>
-    <label class="field"><span>Описание</span><textarea class="inp" data-f="edit.product.description" maxlength="3000" placeholder="Посадка, для чего подходит, как сидит">${esc(P.description)}</textarea></label>
-    <div class="opt2"><label class="field"><span>Состав</span><input class="inp" data-f="edit.product.composition" value="${esc(P.composition)}" placeholder="80% хлопок, 20% п/э"></label>
-      <label class="field"><span>Плотность</span><input class="inp" data-f="edit.product.density" value="${esc(P.density)}" placeholder="320 г/м²"></label></div>
-    <label class="field"><span>Уход</span><input class="inp" data-f="edit.product.care" value="${esc(P.care)}" placeholder="Стирка 30°, не отбеливать"></label>
-    <div class="field"><span>Подборки</span><div class="chips">${Object.entries(TAG_RU).map(([k, l]) => `<button class="chip${P.tags.includes(k) ? ' on' : ''}" data-a="ptag" data-v="${k}">${l}</button>`).join('')}</div></div>
-    <label class="field"><span>Размерная сетка</span><select class="inp" data-f="edit.product.size_chart_id"><option value="">как у категории</option>${charts.map((c) => `<option value="${c.id}" ${P.size_chart_id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+${isKids ? `<div class="tiny muted mt8" style="line-height:1.4">Возраст (5–6, 7–8, 9–10 лет) выбирается в блоке ниже — для каждого возраста свой остаток. Категория — тип вещи: спорт, повседневное, верхняя.</div>` : ''}
   </div>
   <div class="card mt12"><div class="row between"><div class="b">${isKids ? 'Возраст' : 'Размеры'} и остатки</div><button class="small b" style="text-decoration:underline" data-a="vall">Добавить все</button></div>
     <div class="vrow tiny muted b" style="margin-top:10px"><span>${isKids ? 'Возраст' : 'Размер'}</span><span>Цвет</span><span>Остаток</span><span></span></div>
@@ -727,6 +722,15 @@ function adminProductEdit(id) {
     <datalist id="szl">${quick.map((s) => `<option value="${s}">`).join('')}</datalist>
     <div class="chips mt12">${quick.map((s) => `<button class="chip" style="background:var(--bg)" data-a="vadd" data-v="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>
     <div class="tiny muted mt8">Один цвет — оставьте поле «Цвет» одинаковым или пустым. Разные цвета — отдельная строка на каждый размер.</div>
+  </div>
+  <div class="card mt12"><div class="b">Описание и уход</div>
+    <label class="field"><span>Описание</span><textarea class="inp" data-f="edit.product.description" maxlength="3000" placeholder="Посадка, для чего подходит, как сидит">${esc(P.description)}</textarea></label>
+    <div class="opt2"><label class="field"><span>Состав</span><input class="inp" data-f="edit.product.composition" value="${esc(P.composition)}" placeholder="80% хлопок, 20% п/э"></label>
+      <label class="field"><span>Плотность</span><input class="inp" data-f="edit.product.density" value="${esc(P.density)}" placeholder="320 г/м²"></label></div>
+    <label class="field"><span>Уход</span><input class="inp" data-f="edit.product.care" value="${esc(P.care)}" placeholder="Стирка 30°, не отбеливать"></label>
+    <div class="field"><span>Подборки</span><div class="chips">${Object.entries(TAG_RU).map(([k, l]) => `<button class="chip${P.tags.includes(k) ? ' on' : ''}" data-a="ptag" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <label class="field"><span>Размерная сетка</span><select class="inp" data-f="edit.product.size_chart_id"><option value="">как у категории</option>${charts.map((c) => `<option value="${c.id}" ${P.size_chart_id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+  
   </div>
   <div class="card mt12"><div class="row between"><div class="b">Фото</div><button class="btn sm" style="width:auto" data-a="addimg">${icon('upload')} Добавить</button></div>
     <div class="tiny muted mt8" style="line-height:1.4">Порядок: спереди → сзади → на модели. Детали (шов, ткань, логотип) — тип «Деталь», с подписью и точкой на фото модели. Фото сжимаются автоматически.</div>
@@ -773,13 +777,13 @@ async function adminSettingsView() {
     ${inp('shop.support_username', 'Ник в Telegram для вопросов (без @)')}
     <button class="btn sm mt12" data-a="savesett" data-k="shop">Сохранить</button></div>
   ${ownerOnly(`<div class="card mt12"><div class="b">Уведомления о заказах</div>
-    <div class="small muted mt8" style="line-height:1.4">Пусто — бот пишет каждому сотруднику лично. Чтобы заказы приходили в общую группу: добавьте бота в группу и напишите в группе /myid — бот ответит ID группы (начинается с -100). Вставьте его сюда.</div>
+    <div class="small muted mt8" style="line-height:1.4">Куда бот присылает новые заказы и чеки. <b>Оставьте пустым</b> — каждый сотрудник получает их лично от бота. Нужна общая группа (например, вы + заказчик + менеджер): создайте группу в Telegram, добавьте туда бота, напишите в группе /myid — бот ответит число, начинающееся с -100. Вставьте его сюда.</div>
     ${inp('notify.chat_id', 'ID группы', '-100…')}
     <button class="btn sm mt12" data-a="savesett" data-k="notify">Сохранить</button></div>`)}
   <div class="card mt12"><div class="b">Сотрудники</div>
     ${(A.settings.staff || []).map((m) => `<div class="row between mt8"><div><div class="b small">${esc(m.name)}</div><div class="tiny muted">${m.tg_id} · ${m.role === 'owner' ? 'владелец' : 'менеджер'}</div></div>${owner ? `<button class="switch${m.active ? ' on' : ''}" data-a="stafftoggle" data-id="${m.tg_id}"></button>` : ''}</div>`).join('')}
-    ${owner ? `<div class="opt2 mt12"><input class="inp" placeholder="Telegram ID" inputmode="numeric" data-f="staffNew.tg_id" value="${esc((A.staffNew || {}).tg_id || '')}"><input class="inp" placeholder="Имя" data-f="staffNew.name" value="${esc((A.staffNew || {}).name || '')}"></div>
-      <div class="tiny muted mt8">ID сотрудник узнаёт командой /myid в боте. Новый сотрудник — менеджер: видит заказы и товары.</div>
+    ${owner ? `<div class="opt2 mt12"><input class="inp" placeholder="@ник или ID" data-f="staffNew.tg_id" value="${esc((A.staffNew || {}).tg_id || '')}"><input class="inp" placeholder="Имя" data-f="staffNew.name" value="${esc((A.staffNew || {}).name || '')}"></div>
+      <div class="tiny muted mt8" style="line-height:1.4">Впишите @ник сотрудника в Telegram. Важно: сначала он должен один раз открыть бота и нажать «Старт» — иначе бот его не знает. Если ника нет — ID из команды /myid. Новый сотрудник — менеджер: видит заказы и товары, но не меняет карту и сотрудников.</div>
       <button class="btn sm light mt8" data-a="addstaff">Добавить сотрудника</button>` : ''}</div>
   <div class="card mt12"><div class="row between"><div class="b">Категории</div><button class="small b" style="text-decoration:underline" data-a="catedit" data-id="">+ Новая</button></div>
     ${(A.settings.categories || []).map((c) => `<button class="row between mt8" style="width:100%;text-align:left" data-a="catedit" data-id="${c.id}"><span class="${c.active ? '' : 'muted'}">${esc(c.name)} <span class="tiny muted">· ${(c.sections || []).map((x) => SEC_RU[x]).join(', ')}</span></span><span class="tiny muted">изменить</span></button>`).join('')}</div>
@@ -809,23 +813,24 @@ function drawSheet() {
       <div class="opt2 mt12"><button class="btn sm light" data-a="pinclear">Убрать точку</button><button class="btn sm" data-a="sheetclose">Готово</button></div>`;
   } else if (kind === 'cat') {
     const c = data; const charts = S.admin.settings.size_charts || [];
-    body = `<div class="h2">${c.id ? 'Категория' : 'Новая категория'}</div>
+    body = `<div class="h2">${c.id ? 'Категория' : 'Новая категория'}</div><div class="hint">Категория — тип вещи (Двойки, Лосины…). Покупатель видит её плиткой в разделе. «Разделы» — где показывать: Женщинам, Мужчинам, Детям. Размерная сетка подставится всем товарам категории.</div>
       <label class="field"><span>Название</span><input class="inp" data-f="sheet.name" value="${esc(c.name || '')}"></label>
-      <label class="field"><span>Название на узбекском</span><input class="inp" data-f="sheet.name_uz" value="${esc(c.name_uz || '')}"></label>
+      <label class="field"><span>Название на узбекском</span><input class="inp" data-f="sheet.name_uz" value="${esc(c.name_uz || '')}" placeholder="необязательно"></label>
       <div class="field"><span>Разделы</span><div class="chips">${['women', 'men', 'kids'].map((s) => `<button class="chip${(c.sections || []).includes(s) ? ' on' : ''}" data-a="catsec" data-v="${s}">${SEC_RU[s]}</button>`).join('')}</div></div>
       <label class="field"><span>Иконка</span><select class="inp" data-f="sheet.icon">${['set', 'top', 'tee', 'hoodie', 'pants', 'shorts', 'jacket'].map((k) => `<option value="${k}" ${c.icon === k ? 'selected' : ''}>${{ set: 'Двойка', top: 'Топ', tee: 'Футболка', hoodie: 'Худи', pants: 'Брюки', shorts: 'Шорты', jacket: 'Куртка' }[k]}</option>`).join('')}</select></label>
-      <label class="field"><span>Размерная сетка</span><select class="inp" data-f="sheet.size_chart_id"><option value="">—</option>${charts.map((x) => `<option value="${x.id}" ${c.size_chart_id === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
-      <div class="opt2"><label class="field"><span>Порядок</span><input class="inp" data-f="sheet.sort" value="${esc(c.sort ?? 0)}" inputmode="numeric"></label>
+      <label class="field"><span>Размерная сетка (для всех товаров категории)</span><select class="inp" data-f="sheet.size_chart_id"><option value="">— без сетки —</option>${charts.map((x) => `<option value="${x.id}" ${c.size_chart_id === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+      <div class="opt2"><label class="field"><span>Порядок (меньше — выше)</span><input class="inp" data-f="sheet.sort" value="${esc(c.sort ?? 0)}" inputmode="numeric"></label>
         <div class="field"><span>Показывать</span><button class="switch${c.active !== false ? ' on' : ''}" data-a="catactive" style="margin-top:9px"></button></div></div>
       <button class="btn mt16" data-a="savecat">Сохранить</button>`;
   } else if (kind === 'chartedit') {
     const c = data;
     body = `<div class="h2">${c.id ? 'Размерная сетка' : 'Новая сетка'}</div>
-      <label class="field"><span>Название</span><input class="inp" data-f="sheet.name" value="${esc(c.name || '')}"></label>
+      <div class="hint">Это таблица мерок, которую покупатель открывает в товаре по ссылке «Размерная сетка». Пишите любой текст: S, M, L или 44, 46, 48, или 5–6 лет; мерки — числом или диапазоном (88–92). Заголовки столбцов тоже меняются.</div>
+      <label class="field"><span>Название сетки (видите только вы)</span><input class="inp" data-f="sheet.name" value="${esc(c.name || '')}" placeholder="Например: Лосины женские"></label>
       <div style="overflow-x:auto" class="mt12"><table class="sc"><thead><tr>${c.columns.map((x, j) => `<th><input data-f="sheet.columns.${j}" value="${esc(x)}"></th>`).join('')}<th></th></tr></thead>
       <tbody>${c.rows.map((r, i) => `<tr>${c.columns.map((_, j) => `<td><input data-f="sheet.rows.${i}.${j}" value="${esc(r[j] ?? '')}"></td>`).join('')}<td><button class="xbtn" data-a="chartrow-del" data-i="${i}">${icon('x', 2)}</button></td></tr>`).join('')}</tbody></table></div>
       <div class="chips mt12"><button class="chip" data-a="chartrow-add">+ строка</button><button class="chip" data-a="chartcol-add">+ столбец</button>${c.columns.length > 2 ? `<button class="chip" data-a="chartcol-del">− столбец</button>` : ''}</div>
-      <label class="field"><span>Примечание</span><input class="inp" data-f="sheet.note" value="${esc(c.note || '')}"></label>
+      <label class="field"><span>Примечание под таблицей</span><input class="inp" data-f="sheet.note" value="${esc(c.note || '')}" placeholder="Если между размерами — берите больший"></label>
       <button class="btn mt16" data-a="savechart">Сохранить</button>`;
   }
   $layer.innerHTML = `<div class="sheet-bg" data-a="sheetbg"><div class="sheet"><div class="grab"></div>${body}</div></div>`;
@@ -1037,8 +1042,11 @@ const A_ = {
   },
   addstaff: async () => {
     const n = S.admin.staffNew || {};
-    if (!/^\d{5,15}$/.test(String(n.tg_id || '').trim())) { toast('Укажите Telegram ID цифрами'); return; }
-    try { await api('admin_save_staff', { tg_id: Number(n.tg_id), name: n.name || 'Менеджер', role: 'manager', active: true }); S.admin.staffNew = {}; S.admin.settingsStale = true; toast('Сотрудник добавлен'); render(); }
+    const who = String(n.tg_id || '').trim();
+    const byId = /^\d{5,15}$/.test(who);
+    const uname = who.replace(/^@/, '').replace(/^https?:\/\/t\.me\//, '');
+    if (!byId && !/^[A-Za-z0-9_]{4,32}$/.test(uname)) { toast('Впишите @ник или Telegram ID сотрудника'); return; }
+    try { await api('admin_save_staff', { ...(byId ? { tg_id: Number(who) } : { username: uname }), name: n.name || 'Менеджер', role: 'manager', active: true }); S.admin.staffNew = {}; S.admin.settingsStale = true; toast('Сотрудник добавлен'); render(); }
     catch (e) { toast(errText(e.message)); }
   },
   catedit: (el) => {
