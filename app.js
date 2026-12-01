@@ -92,7 +92,7 @@ const ERR = {
     ITEM_UNAVAILABLE: 'Один из товаров больше недоступен. Проверьте корзину.',
     UNAUTHORIZED: 'Сессия устарела. Закройте и снова откройте магазин через бота.',
     NAME_REQUIRED: 'Укажите имя', PHONE_REQUIRED: 'Укажите телефон полностью', ADDRESS_REQUIRED: 'Укажите адрес',
-    CITY_REQUIRED: 'Укажите город или район', USER_NOT_FOUND: 'Бот не знает этого человека: пусть сначала откроет @zarex_wear_bot и нажмёт «Старт»', CART_EMPTY: 'Корзина пуста', FILE_TOO_BIG: 'Файл слишком большой',
+    CITY_REQUIRED: 'Укажите город или район', SELF_LOCK: 'Нельзя снять права владельца с самого себя', USER_NOT_FOUND: 'Бот не знает этого человека: пусть сначала откроет @zarex_wear_bot и нажмёт «Старт»', CART_EMPTY: 'Корзина пуста', FILE_TOO_BIG: 'Файл слишком большой',
     FORBIDDEN: 'Нет доступа', OWNER_ONLY: 'Только для владельца', BAD_TRANSITION: 'Статус уже изменён — обновите заказ',
     DUPLICATE_VARIANT: 'Размер с таким цветом указан дважды', NETWORK: 'Нет связи. Проверьте интернет.',
     RECEIPT_NOT_ALLOWED: 'К этому заказу чек уже не прикрепить', BAD_QTY: 'Неверное количество',
@@ -781,9 +781,10 @@ async function adminSettingsView() {
     ${inp('notify.chat_id', 'ID группы', '-100…')}
     <button class="btn sm mt12" data-a="savesett" data-k="notify">Сохранить</button></div>`)}
   <div class="card mt12"><div class="b">Сотрудники</div>
-    ${(A.settings.staff || []).map((m) => `<div class="row between mt8"><div><div class="b small">${esc(m.name)}</div><div class="tiny muted">${m.tg_id} · ${m.role === 'owner' ? 'владелец' : 'менеджер'}</div></div>${owner ? `<button class="switch${m.active ? ' on' : ''}" data-a="stafftoggle" data-id="${m.tg_id}"></button>` : ''}</div>`).join('')}
+    ${(A.settings.staff || []).map((m) => `<div class="row between mt8"><div><div class="b small">${esc(m.name)}</div><div class="tiny muted">${m.tg_id}${m.tg_id === S.data.me.tg_id ? ' · это вы' : ''}${owner ? '' : ' · ' + (m.role === 'owner' ? 'владелец' : 'менеджер')}</div></div>${owner ? `<div class="row" style="gap:8px">${m.tg_id === S.data.me.tg_id ? '<span class="tiny b">владелец</span>' : `<select class="inp" style="height:36px;width:auto;font-size:13px;padding:0 30px 0 10px" data-staffrole="${m.tg_id}"><option value="manager" ${m.role !== 'owner' ? 'selected' : ''}>менеджер</option><option value="owner" ${m.role === 'owner' ? 'selected' : ''}>владелец</option></select>`}<button class="switch${m.active ? ' on' : ''}" data-a="stafftoggle" data-id="${m.tg_id}"></button></div>` : ''}</div>`).join('')}
     ${owner ? `<div class="opt2 mt12"><input class="inp" placeholder="@ник или ID" data-f="staffNew.tg_id" value="${esc((A.staffNew || {}).tg_id || '')}"><input class="inp" placeholder="Имя" data-f="staffNew.name" value="${esc((A.staffNew || {}).name || '')}"></div>
-      <div class="tiny muted mt8" style="line-height:1.4">Впишите @ник сотрудника в Telegram. Важно: сначала он должен один раз открыть бота и нажать «Старт» — иначе бот его не знает. Если ника нет — ID из команды /myid. Новый сотрудник — менеджер: видит заказы и товары, но не меняет карту и сотрудников.</div>
+      <select class="inp mt8" data-f="staffNew.role"><option value="manager" ${(A.staffNew || {}).role !== 'owner' ? 'selected' : ''}>Менеджер — заказы и товары</option><option value="owner" ${(A.staffNew || {}).role === 'owner' ? 'selected' : ''}>Владелец — всё, включая карту и сотрудников</option></select>
+      <div class="tiny muted mt8" style="line-height:1.4">Впишите @ник сотрудника в Telegram. Важно: сначала он должен один раз открыть бота и нажать «Старт» — иначе бот его не знает. Если ника нет — ID из команды /myid. Менеджер видит заказы и товары. Владелец ещё меняет номер карты, группу уведомлений и сотрудников — давайте эту роль только тем, кому доверяете деньги магазина.</div>
       <button class="btn sm light mt8" data-a="addstaff">Добавить сотрудника</button>` : ''}</div>
   <div class="card mt12"><div class="row between"><div class="b">Категории</div><button class="small b" style="text-decoration:underline" data-a="catedit" data-id="">+ Новая</button></div>
     ${(A.settings.categories || []).map((c) => `<button class="row between mt8" style="width:100%;text-align:left" data-a="catedit" data-id="${c.id}"><span class="${c.active ? '' : 'muted'}">${esc(c.name)} <span class="tiny muted">· ${(c.sections || []).map((x) => SEC_RU[x]).join(', ')}</span></span><span class="tiny muted">изменить</span></button>`).join('')}</div>
@@ -902,6 +903,16 @@ document.addEventListener('change', (ev) => {
   if (!el) return;
   const f = el.dataset.f;
   if (f === 'edit.product.category_id' && !S.admin.edit.product.size_chart_id) render();
+});
+document.addEventListener('change', async (ev) => {
+  const el = ev.target.closest('select[data-staffrole]');
+  if (!el) return;
+  const m = (S.admin.settings.staff || []).find((x) => String(x.tg_id) === el.dataset.staffrole);
+  if (!m) return;
+  const role = el.value;
+  if (role === 'owner' && !(await confirmBox(`Сделать «${m.name}» владельцем? Он сможет менять номер карты и сотрудников.`))) { el.value = m.role; return; }
+  try { await api('admin_save_staff', { tg_id: m.tg_id, name: m.name, role, active: m.active }); S.admin.settingsStale = true; toast('Роль изменена'); render(); }
+  catch (e) { el.value = m.role; toast(errText(e.message)); }
 });
 
 const A_ = {
@@ -1046,7 +1057,8 @@ const A_ = {
     const byId = /^\d{5,15}$/.test(who);
     const uname = who.replace(/^@/, '').replace(/^https?:\/\/t\.me\//, '');
     if (!byId && !/^[A-Za-z0-9_]{4,32}$/.test(uname)) { toast('Впишите @ник или Telegram ID сотрудника'); return; }
-    try { await api('admin_save_staff', { ...(byId ? { tg_id: Number(who) } : { username: uname }), name: n.name || 'Менеджер', role: 'manager', active: true }); S.admin.staffNew = {}; S.admin.settingsStale = true; toast('Сотрудник добавлен'); render(); }
+    if (n.role === 'owner' && !(await confirmBox('Сделать владельцем? Он сможет менять номер карты и сотрудников.'))) return;
+    try { await api('admin_save_staff', { ...(byId ? { tg_id: Number(who) } : { username: uname }), name: n.name || 'Сотрудник', role: n.role === 'owner' ? 'owner' : 'manager', active: true }); S.admin.staffNew = {}; S.admin.settingsStale = true; toast('Сотрудник добавлен'); render(); }
     catch (e) { toast(errText(e.message)); }
   },
   catedit: (el) => {
