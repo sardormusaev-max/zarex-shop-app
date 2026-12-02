@@ -230,7 +230,14 @@ async function loadAll() {
 
 // ---------------------------------------------------------------- данные: помощники
 const isStaff = () => !!(S.data && S.data.me && S.data.me.role);
-const products = () => (S.data ? S.data.products : []);
+// Разделы, видимые покупателям (Настройки → Разделы магазина). Скрытые разделы не видны нигде на витрине.
+const ALL_SECTIONS = ['women', 'men', 'kids'];
+function sectionsOn() {
+  const off = String((S.data && S.data.shop && S.data.shop.sections_off) || '').split(',').map((x) => x.trim()).filter(Boolean);
+  const on = ALL_SECTIONS.filter((x) => !off.includes(x));
+  return on.length ? on : ALL_SECTIONS;
+}
+const products = () => (S.data ? (S.data.products || []).filter((p) => sectionsOn().includes(p.section)) : []);
 const findProduct = (id) => products().find((p) => p.id === id);
 function findVariant(vid) {
   for (const p of products()) { const v = (p.variants || []).find((x) => x.id === vid); if (v) return { p, v }; }
@@ -364,6 +371,8 @@ function header() {
 
 // ---------- каталог
 function viewCatalog() {
+  const on = sectionsOn();
+  if (!on.includes(S.section)) { S.section = on[0]; store.set('section', S.section); }
   const sec = S.section;
   const all = products().filter((p) => p.section === sec);
   const cats = (S.data.categories || []).filter((c) => (c.sections || []).includes(sec) && all.some((p) => p.category_id === c.id));
@@ -409,7 +418,7 @@ function viewCatalog() {
 
   const closedNote = shopClosed() ? `<a class="card mt12 small" href="#/admin/settings" style="display:block;background:var(--warnbg);color:var(--warn);font-weight:700;text-decoration:none">🔒 Магазин закрыт для покупателей (режим «Скоро открытие»). Вы видите его как сотрудник. Открыть — в Настройках.</a>` : '';
   return `${header()}${closedNote}
-    <div class="seg mt12" style="grid-template-columns:repeat(3,1fr)">${['women', 'men', 'kids'].map((s) => `<button class="${sec === s ? 'on' : ''}" data-a="section" data-v="${s}">${t(s)}</button>`).join('')}</div>
+    ${on.length > 1 ? `<div class="seg mt12" style="grid-template-columns:repeat(${on.length},1fr)">${on.map((s) => `<button class="${sec === s ? 'on' : ''}" data-a="section" data-v="${s}">${t(s)}</button>`).join('')}</div>` : ''}
     ${kids}${bento}${chips}${all.length ? tools : ''}${grid}`;
 }
 
@@ -862,6 +871,10 @@ async function adminSettingsView() {
   <div class="card mt12" style="${closed ? 'background:var(--warnbg)' : ''}"><div class="row between"><div><div class="b">Магазин открыт для покупателей</div>
     <div class="small muted mt8" style="line-height:1.4">${closed ? 'Сейчас закрыт: покупатели видят заставку «Скоро открытие». Вы и сотрудники работаете с товарами как обычно.' : 'Открыт: покупатели видят каталог и могут заказывать.'}</div></div>
     <button class="switch${closed ? '' : ' on'}" data-a="shopopen" style="flex:none;margin-left:12px"></button></div></div>
+  <div class="card mt12"><div class="b">Разделы магазина</div>
+    <div class="small muted mt8" style="line-height:1.4">Скрытый раздел и его товары не видны покупателям. Товары не удаляются — включите раздел, и всё вернётся.</div>
+    ${ALL_SECTIONS.map((x) => { const offs = String((s.shop || {}).sections_off || '').split(',').filter(Boolean); const isOn = !offs.includes(x); return `<div class="row between mt12"><div>${SEC_RU[x]}</div><button class="switch${isOn ? ' on' : ''}" data-a="secttoggle" data-v="${x}"></button></div>`; }).join('')}
+  </div>
   ${owner ? '' : '<div class="card mt12 small muted">Номер карты и уведомления меняет только владелец.</div>'}
   ${ownerOnly(`<div class="card mt12"><div class="b">Оплата</div>
     ${inp('payment.card_number', 'Номер карты для переводов', '8600 0000 0000 0000', 'inputmode="numeric"')}
@@ -1179,8 +1192,20 @@ const A_ = {
   pinclear: () => { if (sheetState) { sheetState.data.img.pin_x = null; sheetState.data.img.pin_y = null; drawSheet(); } },
   sheetclose: () => { closeSheet(); render(); },
   sheetbg: (el, ev) => { if (ev.target === el) { closeSheet(); render(); } },
+  secttoggle: async (el) => {
+    const cur = { ...((S.data && S.data.shop) || {}) }; // свежие настройки после каждого сохранения (loadAll)
+    const off = new Set(String(cur.sections_off || '').split(',').filter(Boolean));
+    const x = el.dataset.v;
+    if (off.has(x)) off.delete(x); else off.add(x);
+    if (off.size >= ALL_SECTIONS.length) { toast('Хотя бы один раздел должен быть открыт'); return; }
+    try {
+      await api('admin_save_settings', { key: 'shop', value: { ...cur, sections_off: [...off].join(',') } });
+      haptic('ok'); toast(off.has(x) ? `Раздел «${SEC_RU[x]}» скрыт` : `Раздел «${SEC_RU[x]}» открыт`);
+      S.admin.settingsStale = true; S.admin.sf = null; await loadAll(); render();
+    } catch (e) { toast(errText(e.message)); }
+  },
   shopopen: async () => {
-    const cur = (S.admin.settings && S.admin.settings.settings && S.admin.settings.settings.shop) || S.data.shop || {};
+    const cur = { ...((S.data && S.data.shop) || {}) }; // свежие настройки после каждого сохранения (loadAll)
     const closing = cur.closed !== '1';
     if (!(await confirmBox(closing ? 'Закрыть магазин для покупателей? Они увидят заставку «Скоро открытие».' : 'Открыть магазин для всех покупателей?'))) return;
     try {
@@ -1295,6 +1320,12 @@ async function boot() {
       TG.ready(); TG.expand();
       try { TG.setHeaderColor('#F1F1F2'); TG.setBackgroundColor('#F1F1F2'); } catch {}
       try { if (TG.disableVerticalSwipes) TG.disableVerticalSwipes(); } catch {}
+      // На телефоне — во весь экран, без полоски сверху (Bot API 8.0+). Шапка магазина сама
+      // опускается под кнопки Telegram через --safe-t в index.html. На компьютере оставляем окно.
+      try {
+        const mobile = ['ios', 'android'].includes(String(TG.platform || ''));
+        if (mobile && TG.requestFullscreen && TG.isVersionAtLeast && TG.isVersionAtLeast('8.0') && !TG.isFullscreen) TG.requestFullscreen();
+      } catch {}
       if (!boot.bound) { boot.bound = true; try { TG.BackButton.onClick(goBack); } catch {} }
     }
     document.documentElement.lang = LANG;
